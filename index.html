@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f8f6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1815" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="מחולל אפייה">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>מחולל מתכוני אפייה</title>
+<style>
+:root{--bg:#f8f6f2;--card:#fff;--tx:#25211d;--mut:#857a70;--ac:#c2551f;--acs:#f6ebe3;--bd:#ebe5dc;--wr:#fbf3e2;--wb:#e2b04a;--wt:#5b4410;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1815;--card:#26221e;--tx:#f1ebe4;--mut:#a89d92;--ac:#ec8a57;--acs:#3a2a20;--bd:#3a342e;--wr:#33291a;--wb:#8a6a2c;--wt:#f0d9a8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1815;--card:#26221e;--tx:#f1ebe4;--mut:#a89d92;--ac:#ec8a57;--acs:#3a2a20;--bd:#3a342e;--wr:#33291a;--wb:#8a6a2c;--wt:#f0d9a8;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;max-width:640px;margin-inline:auto;padding:14px 14px 40px;overflow-wrap:anywhere}
+h1{font-size:24px;margin:4px 0 10px}h2{font-size:17px;margin:0 0 8px}h3{font-size:17px;margin:18px 0 6px}
+button,input{font:inherit;color:inherit}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:7px 13px;border-radius:99px;border:1px solid var(--bd);background:var(--bg);cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.chip.sg{border-style:solid}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.ex{font-size:14px;color:var(--mut);margin:8px 0 0;padding-inline-start:18px}
+.ex li{margin:3px 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
+.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=range]{width:100%;accent-color:var(--ac)}
+input[type=number]{width:90px;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);text-align:center}
+.rec{font-size:14px;color:var(--ac)}
+.wn{background:var(--wr);border:1px solid var(--wb);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:15px}
+table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid var(--bd)}td:last-child{text-align:left;white-space:nowrap}
+.grp{font-weight:600;margin-top:10px}
+ol.stp{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.stp li{counter-increment:s;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;padding-inline-start:46px;margin:8px 0;position:relative;background:var(--card)}
+ol.stp li::before{content:counter(s);position:absolute;inset-inline-start:11px;top:10px;width:25px;height:25px;border-radius:50%;background:var(--ac);color:#fff;text-align:center;font-size:14px;line-height:25px}
+.stat{display:flex;gap:8px;flex-wrap:wrap}.stat div{flex:1;min-width:90px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:6px;text-align:center}.stat b{display:block;font-size:19px}
+.sl{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.dd{border:1px solid var(--bd);border-radius:10px;background:var(--card)}.dd summary{padding:10px;cursor:pointer;list-style:none}.dd summary::after{content:"▾";float:left}.ddb{padding:4px 10px 10px;border-top:1px solid var(--bd)}.ddi{display:flex;gap:8px;align-items:center;padding:7px 0}.ddi input{width:20px;height:20px;margin:0}
+.chip.sg small{color:var(--mut)}
+.prog{height:6px;background:var(--bd);border-radius:99px;overflow:hidden;margin-top:4px}.prog i{display:block;height:100%;background:var(--ac);border-radius:99px;transition:width .25s}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.sc{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:5px 11px;border-radius:99px;background:transparent;border:1px solid var(--bd);cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.sc svg .off{stroke:var(--bd)}.sc svg.sn{width:12px;height:12px;flex:0 0 12px;margin-inline-end:-3px}.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.sg svg{width:17px;height:17px;fill:none;stroke:var(--ac);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-inline-end:4px}.sc svg{width:15px;height:15px;flex:0 0 15px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:12px -14px 4px;padding:16px 14px 4px;background:linear-gradient(to bottom,transparent,var(--bg) 35%);position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:5}.nav .btn{min-width:120px;padding:13px 18px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.12)}.btn[disabled]{opacity:.4;cursor:default}
+.pc{border:1.5px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--bg);cursor:pointer}.pc.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card))}.pt{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pn{font-weight:600}.pd{font-size:14px;color:var(--mut);margin-top:2px}
+.tg{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--ac) 14%,var(--card));color:var(--ac);white-space:nowrap;line-height:1.6}.stat .tg{font-size:16px;padding:2px 12px}
+.fr{padding:6px 0;border-bottom:1px solid var(--bd)}.fr:last-of-type{border-bottom:0}.ib{background:none;border:0;padding:2px 6px;color:var(--mut);cursor:pointer;font-size:16px}.xb{min-width:36px;min-height:36px}
+.fa{display:flex;gap:8px;align-items:flex-start;margin-top:12px}.fa .dd{flex:1;min-width:0}.fa .chip{white-space:nowrap;padding:10px 12px;border-radius:10px}
+.hs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.hs .chip{flex:0 0 auto;max-width:78%;white-space:normal;border-radius:12px;scroll-snap-align:start;text-align:start}
+h4{font-size:15px;margin:16px 0 6px}h4:first-child{margin-top:2px}
+.glb{height:8px;background:var(--bd);border-radius:99px;overflow:hidden}.glb i{display:block;height:100%;background:var(--ac);border-radius:99px}
+
+/* clean design system */
+body{line-height:1.55}
+h1{font-size:19px;margin:0}h2{font-size:18px;margin:0 0 12px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 10px}
+.fvc{display:flex;align-items:center;gap:12px}.fvi{width:28px;height:28px;flex:0 0 28px;stroke:var(--ac);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hic{display:flex;gap:4px}.hic button{width:38px;height:38px;border:0;border-radius:10px;background:transparent;display:grid;place-items:center;cursor:pointer}.hic button:active{background:var(--acs)}.hic svg{width:21px;height:21px;stroke:var(--mut);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lnk{background:none;border:0;padding:4px 0;color:var(--ac);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}.lnk.mutl{color:var(--mut);font-weight:500}
+.sec{border:0;border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+h4{font-size:13px;font-weight:600;color:var(--mut);margin:20px 0 8px}h4:first-child{margin-top:0}
+.ex{font-size:14px;color:var(--mut);margin:6px 0 0;padding:0}
+.rec{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--acs);color:var(--tx);border-radius:10px;padding:8px 12px;font-size:14px;margin-top:10px}.rec b{color:var(--ac);font-weight:600;margin-inline-end:4px}
+.wn{background:var(--wr);color:var(--wt);border:0;border-inline-start:3px solid var(--wb);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px}
+.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:3px;gap:3px}.seg>span{flex:1;text-align:center;padding:9px 6px;border-radius:9px;font-size:15px;color:var(--tx);cursor:pointer}.seg>span.on{background:var(--acs);color:var(--ac);font-weight:600}.seg .tg{margin-inline-start:6px;vertical-align:1px;font-size:11px;padding:0 7px;background:var(--bg);color:var(--mut);font-weight:500}.seg>span.on .tg{background:var(--card);color:var(--ac)}
+.tg{font-size:11.5px;padding:1px 8px}
+.big{font-size:22px}
+.chip{background:var(--card)}
+.stat div{background:var(--bg);border:0;border-radius:12px}
+.ir{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:15px}.ir:last-child{border-bottom:0}.ir span:last-child{font-weight:600;white-space:nowrap}.ir small{display:block;color:var(--mut);font-size:13px}
+.grp{font-size:13px;font-weight:600;color:var(--mut);margin:16px 0 4px}.grp:first-of-type{margin-top:0}
+.st{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.st:last-child{border-bottom:0}.st .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--acs);color:var(--ac);font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:1px}.st b{display:block;font-size:15px}.st{cursor:pointer;-webkit-tap-highlight-color:transparent}.st.dn>div{opacity:.45}.st.dn .n{background:var(--ac);color:#fff}.st.nx .n{background:var(--card)}.st.nx{background:var(--acs);border-radius:12px;padding-inline:8px;border-bottom-color:transparent}.st div{font-size:14.5px}
+td{font-size:15px}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--bd);border-radius:12px;overflow:hidden}.stp b{min-width:56px;text-align:center;font-size:18px}.stp button{width:46px;height:44px;border:0;background:var(--bg);color:var(--ac);font-size:22px;cursor:pointer}
+.inp{display:flex;align-items:center;border:1px solid var(--bd);border-radius:12px;width:170px;padding:0 12px;height:44px;background:var(--card)}.inp input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:18px;font-weight:600;color:var(--tx);padding:0;outline:none;box-shadow:none}.inp i{font-style:normal;color:var(--mut);font-size:14px}
+.res{display:flex;justify-content:space-between;align-items:baseline;background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:16px}.res span{color:var(--mut);font-size:14px}.res b{font-size:20px}
+
+/* fixed bottom bar */
+.nav{position:fixed!important;left:0;right:0;bottom:0;z-index:20;margin:0!important;padding:10px max(16px,calc((100vw - 640px)/2 + 14px)) calc(12px + env(safe-area-inset-bottom,0px))!important;background:var(--bg)!important;border-top:1px solid var(--bd);box-shadow:0 -4px 12px rgba(0,0,0,.06)}.nav .btn{box-shadow:none!important}body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+</style>
+</head>
+<body>
+<header class="hd"><h1>מחולל מתכוני אפייה</h1><span class="hic"><button onclick="openFavs()" aria-label="מועדפים" title="מועדפים"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button><button onclick="resetAll()" aria-label="התחלה מחדש" title="התחלה מחדש"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button></span></header>
+
+
+<div id="form"></div>
+<div id="out"></div>
+<details class="dd" id="srcs" style="margin:14px 0"><summary>מקורות ומתודולוגיה</summary><div class="ddb sm">
+<p>הערכים (הידרציה, אחוזי אופה, זמנים וטמפרטורות) הם הערכות שגובשו מהצלבת מקורות, ולא מדידה. כדאי לטעום ולכוון.</p>
+<ul>
+<li>חלה: Modernist Cuisine, BREAD Vol. 4 (הידרציה כ-46% מול 69% בלחם כריכים); נוסחאות חלה של King Arthur ושל Maggie Glezer (ביצים 16–25%, שמן 5–9%, סוכר 8–11%): modernistcuisine.com, thefreshloaf.com</li>
+<li>בריוש והידרציה בבצקים עשירים (ביצה כ-75% מים, חלב 87%, חמאה 16%): breadcakesandale.com/2021/12/14/the-hydration-of-enriched-doughs; נוסחת בריוש של King Arthur (קמח 100%, ביצים 50%, חמאה 50%, סוכר 12%): kingarthurbaking.com/pro/formulas/brioche</li>
+<li>טווחי הידרציה לפי סוג לחם: The Fresh Loaf Handbook (web.thefreshloaf.com/handbook/water); Wild Yeast, Baker's Percentage (wildyeastblog.com/bakers-percentage-2); Ooni, Pizza Dough Hydration Explained</li>
+<li>לחם שיפון וMischbrot: Jeffrey Hamelman, Rye Miche (נוסחה, WSU); Great Bakes, Mischbrot; Wikipedia, Mischbrot; homebaking.at, Roggenmischbrot; דיונים ב-The Fresh Loaf על שיפון ומחמצת</li>
+<li>פומפרניקל: Wikipedia, Pumpernickel (אפייה 16–24 שעות בכ-120°C בתבנית סגורה); דיונים ושיטות ב-The Fresh Loaf</li>
+<li>לחמי רב-דגנים ושילובי קמחים: Wikipedia, Multigrain bread; smartergerman.com (לחמים גרמניים); נוסחאות של Wayne Gisslen ושל America's Test Kitchen</li>
+</ul></div></details>
+<script>
+var T={
+ loaf:{n:"לחם",u:"כיכרות",w:800,fb:500,wr:[500,1100],h:70,hr:[62,86],ryeOk:1,mf4:1,salt:2,sugar:0,fat:0,egg:0,cold:"opt",auto:"rec",y:.5,mix:0,ad:1,meth:["stone","pot","tin"],bk:{t1:230,m1:20,t2:210,m2:22,st:1},done:"96°C",d:"כיכר קלאסית עם קרום פריך ופירור פתוח."},
+ pumpernickel:{n:"פומפרניקל",u:"כיכרות",w:1000,wr:[600,1800],h:80,hr:[78,100],salt:2,sugar:0,fat:0,egg:0,cold:"no",auto:"no",y:.3,mix:0,ad:0,ryeOk:1,lvs:.3,meth:["tin"],bk:{t1:120,m1:840},done:"קרום כהה מאוד ופירור צפוף ולח",d:"לחם שיפון מלא כהה וצפוף, נאפה 12–16 שעות בטמפרטורה נמוכה בתבנית סגורה. טעם מתקתק ומקורמל וכמעט בלי קרום."},
+ kaiser:{n:"קייזר (לחמניית קייזר)",u:"לחמניות",w:80,wr:[60,120],h:62,hr:[56,68],salt:2,sugar:2,fat:3,egg:0,cold:"opt",auto:"no",y:1,mix:0,ad:1,meth:["tin","stone"],bk:{t1:220,m1:20,st:1},done:"93°C בלב הלחמנייה",d:"לחמנייה קלאסית עם קרום פריך דק ופירור לבן ורך, מעוצבת בקפלי כוכב ומתובלת בשומשום או פרג."},
+ pan:{n:"לחם תבנית (טוסט)",u:"כיכרות",w:800,fb:500,wr:[500,1000],h:65,hr:[58,72],salt:2,sugar:4,fat:4,egg:0,cold:"opt",auto:"opt",y:1,mix:0,ad:1,meth:["tin"],bk:{t1:200,m1:38},done:"94°C",d:"לחם רך בצורת קובייה לסנדוויצ׳ים וטוסט."},
+ rolls:{n:"לחמניות",u:"לחמניות",w:100,wr:[60,160],h:64,hr:[56,70],salt:2,sugar:3,fat:4,egg:0,cold:"opt",auto:"opt",y:1,mix:0,ad:1,meth:["tin","stone"],bk:{t1:210,m1:17,st:1},done:"93°C",d:"בצק קטן ורך יותר, מתאים להמבורגר ולארוחות."},
+ challah:{n:"חלה",u:"חלות",w:600,wr:[350,900],h:56,hr:[50,62],salt:2,sugar:10,fat:7,egg:18,cold:"no",auto:"no",y:1.2,mix:1,ad:1,meth:["tin","stone"],bk:{t1:175,m1:33},done:"92°C",d:"בצק עשיר בביצים, שמן וסוכר. רך ומתוק מעט. ההידרציה כוללת את הנוזלים שבביצים."},
+ brioche:{n:"בריוש",u:"בריושים",w:600,wr:[250,900],h:58,hr:[50,66],salt:2,sugar:12,fat:40,egg:45,cold:"rec",auto:"no",y:2,mix:1,ad:0,meth:["tin","stone"],bk:{t1:180,m1:35},done:"92°C בלב הבריוש",d:"בצק עשיר בחמאה וביצים, עם פירור רך וחמאתי וקרום זהוב. ההידרציה כוללת את הנוזלים שבביצים, בחלב ובחמאה."},
+ baguette:{n:"באגט",u:"באגטים",w:350,wr:[250,450],h:70,hr:[64,78],salt:2,sugar:0,fat:0,egg:0,cold:"rec",auto:"rec",y:.4,mix:0,ad:1,meth:["stone","tin"],bk:{t1:250,m1:10,t2:230,m2:13,st:1},done:"96°C",d:"ארוך עם קרום דק ופריך ופירור פתוח."},
+ fougasse:{n:"פוגאס",u:"פוגאסים",w:350,wr:[250,500],h:70,hr:[64,78],salt:2,sugar:0,fat:4,egg:0,cold:"opt",auto:"rec",y:.5,mix:0,ad:0,meth:["stone","tin"],bk:{t1:250,m1:15,st:1},done:"זהוב ופריך",d:"לחם שטוח בצורת עלה עם חורים, קרום פריך ופנים רך, מתובל בשמן זית ועשבי תיבול."},
+ ciabatta:{n:"ג׳בטה",u:"ג׳בטות",w:350,wr:[250,450],h:80,hr:[72,88],salt:2,sugar:0,fat:2,egg:0,cold:"opt",auto:"rec",y:.4,mix:0,ad:0,meth:["stone","tin"],bk:{t1:240,m1:22,st:1},done:"96°C",d:"בצק רטוב מאוד, פירור פתוח עם חורים גדולים וקרום דק."},
+ focaccia:{n:"פוקאצ׳ה",u:"תבניות",w:900,wr:[600,1200],h:80,hr:[72,88],salt:2.2,sugar:0,fat:6,egg:0,cold:"rec",auto:"opt",y:.5,mix:0,ad:0,meth:["tin"],bk:{t1:230,m1:22},done:"זהוב עמוק בתחתית",d:"לחם שטוח בתבנית עם הרבה שמן זית, קרום פריך ופנים רך."},
+ bagel:{n:"בייגל",u:"בייגלים",w:110,wr:[90,140],h:55,hr:[50,60],salt:2,sugar:2,fat:0,egg:0,cold:"rec",auto:"no",y:.6,mix:1,ad:1,meth:["stone","tin"],bk:{t1:230,m1:16},done:"קרום זהוב עמוק",d:"בצק קשה ודחוס שמבשלים לפני האפייה, לקרום מבריק ומרקם לעיס."},
+ jbagel:{n:"בייגלה ירושלמי",u:"בייגלה",w:160,wr:[120,220],h:60,hr:[54,66],salt:2,sugar:6,fat:4,egg:0,cold:"opt",auto:"no",y:1.2,mix:0,ad:0,meth:["stone","tin"],bk:{t1:240,m1:13},done:"קרום זהוב-חום ומבריק",d:"טבעת מוארכת ורכה בציפוי שומשום, מתקתקה מעט. אופים בלי בישול."},
+ pretzel:{n:"בייגלה (פרצל)",u:"בייגלה",w:100,wr:[60,160],h:54,hr:[48,60],salt:2,sugar:1,fat:4,egg:0,cold:"opt",auto:"no",y:.8,mix:1,ad:0,meth:["tin","stone"],bk:{t1:220,m1:15},done:"קרום חום כהה ומבריק",d:"בצק קשה שטובלים בתמיסת סודה לפני האפייה: קרום חום ומבריק וטעם מלוח ייחודי."},
+ pita:{direct:1,n:"פיתה",u:"פיתות",w:90,wr:[70,130],h:64,hr:[58,70],salt:2,sugar:0,fat:2,egg:0,cold:"no",auto:"no",y:1,mix:0,ad:0,meth:["stone","tin"],bk:{t1:280,m1:3},done:"הפיתה מתנפחת ומזהיבה קלות",d:"בצק שטוח שמתנפח בחום גבוה ליצירת כיס."},
+ laffa:{direct:1,n:"לאפה",u:"לאפות",w:160,wr:[100,260],h:62,hr:[56,70],salt:2,sugar:0,fat:3,egg:0,cold:"no",auto:"no",y:1,mix:0,ad:0,meth:["stone","tin"],bk:{t1:300,m1:2},done:"בועות וכתמים זהובים",d:"לחם שטוח גדול ורך, נאפה זמן קצר מאוד בחום גבוה (בטאבון או על אבן)."},
+ faranah:{n:"פראנה (לחם מרוקאי)",u:"פראנות",w:450,wr:[300,700],h:66,hr:[58,74],salt:2,sugar:1,fat:2,egg:0,cold:"opt",auto:"opt",y:.8,mix:0,ad:1,meth:["stone","tin"],bk:{t1:220,m1:25},done:"93°C בלב הלחם ותחתית חלולה",rf:{semo:25},d:"לחם מרוקאי עגול ועבה, עם פירור רך וקרום דק, מתובל בשומשום וזרעי אניס או קימל שחור. מקובל לשלב בו כ-20–30% סולת."},
+ naan:{direct:1,n:"נאן",u:"נאנים",w:90,wr:[60,130],h:60,hr:[54,68],salt:2,sugar:3,fat:6,egg:0,cold:"no",auto:"no",y:1.2,mix:0,ad:0,meth:["stone","tin"],bk:{t1:280,m1:4},done:"בועות וכתמים כהים",d:"לחם שטוח ורך עם בועות וכתמים כהים, נאפה בחום גבוה מאוד."},
+ pizza:{n:"בצק פיצה",u:"כדורי בצק",w:250,wr:[200,500],h:65,hr:[58,82],salt:2.5,sugar:0,fat:2,egg:0,cold:"rec",auto:"opt",y:.3,mix:0,ad:0,meth:["stone","tin"],bk:{t1:285,m1:8},done:"קצוות מנופחים עם נקודות כהות",d:"בצק גמיש שמתפיח לאט ונאפה בחום גבוה."}
+};
+var F={
+ strong:{n:"קמח לחם (חזק)",adj:0,add:0,d:"חלבון גבוה, גלוטן חזק. מתאים לכל הסוגים."},
+ ap:{n:"קמח לבן רגיל",adj:-2,add:30,d:"חלבון בינוני. אפשר לשפר בתוספת קמח חזק."},
+ wheat80:{n:"חיטה 80%",adj:2,add:20,d:"קמח חיטה מלא מנופה חלקית: טעם מלא ופירור פחות כבד ממלא."},
+ ww:{n:"חיטה מלא",adj:8,add:30,d:"סיבים ונבט שסופגים הרבה מים. מניב בצק צפוף אם לא מוסיפים קמח חזק."},
+ spelt70:{n:"כוסמין 70%",adj:-2,add:25,d:"קמח כוסמין מנופה חלקית (כ-70% מהגרגר): קל יותר מכוסמין מלא, גלוטן עדין."},
+ spelt80:{n:"כוסמין 80%",adj:-2,add:20,d:"כוסמין מנופה חלקית (כ-80%): יותר סיבים וטעם אגוזי."},
+ spelt:{n:"כוסמין לבן",adj:-5,add:25,d:"גלוטן עדין ורגיש להלשה יתר. סופג פחות מים."},
+ wspelt:{n:"כוסמין מלא",adj:0,add:35,d:"טעם אגוזי, גלוטן חלש. מומלץ לשלב קמח חזק."},
+ rye:{n:"שיפון",adj:8,add:60,d:"כמעט בלי גלוטן ועם הרבה סופגי מים. כמעט תמיד משלבים עם קמח חזק."},
+ ryec:{n:"שיפון גרוס",adj:12,add:0,d:"גריסי שיפון מלא גסים לפומפרניקל ולחמי שיפון כהים. סופגים הרבה מים ומחייבים מחמצת."},
+ semo:{n:"סולת (סמולינה)",adj:2,add:0,d:"קמח חיטת דורום גס: צבע צהוב וטעם מתקתק, קרום פריך ופירור עדין. מוסיפים בעיקר בשילוב עם קמח חזק."},
+ t65:{n:"קמח צרפתי T65",adj:-1,add:10,d:"קמח לבן צרפתי (T65): חלבון בינוני-גבוה ופירור פתוח, קלאסי לבאגט ולחם כפרי."},
+ t80:{n:"קמח צרפתי T80 (חצי מלא)",adj:4,add:15,d:"קמח צרפתי חצי מלא: טעם עשיר וצבע כהה מעט, בין לבן למלא."},
+ f00:{n:"קמח פיצה 00",adj:-2,add:0,d:"טחון דק מאוד, מתאים לפיצה, פוקאצ׳ה ופיתה."}
+};
+var F00OK=["pizza","focaccia","pita"];
+var L={yeast:{n:"שמרים",d:"שמרים מסחריים: מהיר, יציב וצפוי."},
+ starter:{n:"מחמצת",d:"מחמצת בוגרת: טעם חמצמץ, קרום עבה ומקורמל והתפחה ארוכה. במרבית הלחמים המערכת בונה ממנה לביין כמה שעות לפני הלישה."},
+ pf:{n:"בצק מקדים",d:"חלק מהקמח מתפיח מראש עם מעט שמרים, לטעם עמוק, מרקם טוב ושימור ארוך."}};
+var PF={poolish:{n:"פוליש",share:30,hyd:100,y:.1,hrs:"8–14 שעות",d:"נוזלי (100% הידרציה). טעם עדין ופירור פתוח."},
+ biga:{n:"ביגה",share:40,hyd:55,y:.2,hrs:"12–16 שעות",d:"קשה (כ-55% הידרציה), איטלקית. טעם עמוק וקרום פריך."},
+ old:{n:"בצק ישן",share:20,hyd:0,y:.3,hrs:"12–16 שעות במקרר",d:"בצק קטן עם מלח ושמרים שמתפיח במקרר. אפשר להשתמש בשאריות מאפייה קודמת."}};
+var BM={stone:{n:"משטח אפייה (אבן או ברזל)",d:"אבן או לוח ברזל שמחוממים שעה: חום תחתון חזק, קפיצה גבוהה וקרום פריך."},
+ pot:{n:"סיר (דאץ׳ אובן)",d:"סיר סגור שמחזיק את האדים של הבצק: קרום עבה ומבריק בלי צורך בקיטור."},
+ tin:{n:"תבנית",d:"תבנית שומרת על הצורה: קרום רך יותר ופירור אחיד."}};
+var OV={reg:{n:"תנור רגיל (עליון ותחתון)",d:"חום יציב, הכי טוב לקרום ולקפיצה. מתאים לקיטור."},
+ turbo:{n:"טורבו (מאוורר)",d:"חום מתפזר מהר ואפייה אחידה על כמה תבניות. מייבש את הקיטור וצובע מהר, לכן מורידים כ-20°C."}};
+var AD={sunf:{n:"זרעי חמניה",soak:0,toast:1},pump:{n:"זרעי דלעת",soak:0,toast:1},sesame:{n:"שומשום",soak:0,toast:1},poppy:{n:"פרג",soak:0},caraway:{n:"זרעי קימל",soak:0},
+ flax:{n:"פשתן",soak:1},chia:{n:"צ׳יה",soak:2},millet:{n:"דוחן",soak:1.5},oats:{n:"שיבולת שועל",soak:1},bulgur:{n:"בורגול",soak:1},walnut:{n:"אגוזי מלך",soak:0},raisin:{n:"צימוקים",soak:.5},olive:{n:"זיתי קלמטה (מגולענים ומיובשים)",soak:0},rosemary:{n:"רוזמרין טרי קצוץ",soak:0,pct:1},herbs:{n:"עשבי תיבול יבשים (טימין, אורגנו)",soak:0,pct:1}};
+var S={t:"loaf",lev:"starter",pf:"poolish",cold:false,auto:true,h:72,m:"hand",n:1,uw:800,ex:true,bm:"stone",oven:"reg",ad:{},adp:15,po:{},fb:500,fsel:false,tSel:false,fSel:false,levSel:false,fl:{strong:100},hman:false,coldMan:false,autoMan:false,showSug:false,dd:{},oilOn:false,oil:3,honeyOn:false,honey:2,mode:"",pre:-1,allow:null};
+var S0=JSON.stringify(S);
+var OILR={loaf:2.5,pan:4,rolls:4,challah:8,baguette:0,ciabatta:3,focaccia:6,bagel:0,pretzel:0,pita:2,pizza:3,naan:5,laffa:3,fougasse:5,faranah:3};OILR.pizza=2;
+Object.keys(OILR).forEach(function(k){if(T[k])T[k].oilr=OILR[k]});T.brioche.oil=false;T.loaf.oilOpt=true;T.loaf.honeyOpt=true;T.pizza.oilOpt=true;T.pizza.honeyOpt=true;
+var HONR={loaf:2,multigrain:2,pan:5,rolls:5,challah:10,brioche:10,baguette:0,ciabatta:0,focaccia:1,bagel:2,pretzel:1,pita:1,pizza:1,naan:3,laffa:0,fougasse:0,faranah:1};
+Object.keys(HONR).forEach(function(k){if(T[k])T[k].honeyr=HONR[k]});
+var MFG={multigrain:"בסיס של קמח לחם חזק (50–60%), ועליו עד 3 קמחים נוספים לטעם: מלא, כוסמין, שיפון, חיטה 80%. בלחם הזה מותר לשלב עד 4 סוגי קמח.",rye50:"שיפון וחיטה (קמח לחם חזק או T65) בחלקים שווים: מבנה מהחיטה וטעם מהשיפון.",pumpernickel:"שיפון גרוס בלבד, בלי חיטה.",kaiser:"קמח לחם חזק.",jbagel:"קמח לחם חזק, או קמח לבן רגיל לבייגלה רך יותר.",loaf:"קמח עיקרי ללחם: קמח לחם חזק הוא הבסיס הבטוח. לטעם עמוק יותר אפשר חיטה 80%, כוסמין או מלא, ולשיפון כדאי לשלב קמח חזק.",pan:"קמח לחם חזק לפירור רך וגבוה. אפשר לשלב מלא או כוסמין לטעם.",rolls:"קמח לחם חזק, ואפשר לשלב קמח מלא או כוסמין לטעם.",challah:"קמח לחם חזק מחזיק את הבצק העשיר. כוסמין 80% מוסיף טעם.",brioche:"קמח לחם חזק או T65: הבצק עשיר וצריך גלוטן חזק.",baguette:"קמח T65 או קמח לחם חזק. אפשר לשלב מעט מלא או שיפון לטעם.",ciabatta:"קמח לחם חזק: בצק רטוב מאוד וצריך גלוטן חזק.",focaccia:"קמח לחם חזק או קמח פיצה 00 לפירור עדין.",bagel:"קמח לחם חזק מאוד: הבצק קשה ודורש גלוטן חזק.",pretzel:"קמח לחם חזק לקרום לעיס. אפשר חיטה 80% לטעם.",pita:"קמח לבן רגיל מספיק, ואפשר לשפר בקמח חזק או מלא.",laffa:"קמח לבן רגיל או חזק, ואפשר לשלב מלא או סולת.",naan:"קמח לבן רגיל לבצק רך. אפשר לשלב מעט מלא.",pizza:"קמח פיצה 00 לנפוליטנית. קמח חזק לניו יורק ולפיצה בתבנית.",fougasse:"קמח T65 או קמח לחם חזק, לקרום פריך.",faranah:"קמח לחם חזק בשילוב כ-25% סולת."};
+Object.keys(MFG).forEach(function(k){if(T[k])T[k].mf=MFG[k]});
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function sh(k){return(S.fl[k]||0)/100}
+function fkeys(){return Object.keys(S.fl)}
+function dom(){var b=null,m=-1;fkeys().forEach(function(k){if(S.fl[k]>m){m=S.fl[k];b=k}});return b}
+function ws(l){var a=0;l.forEach(function(k){a+=sh(k)});return a}
+function wadj(){var a=0;fkeys().forEach(function(k){a+=sh(k)*F[k].adj});return a}
+function wadd(){var a=0;fkeys().forEach(function(k){a+=sh(k)*F[k].add});return a}
+var SPELT=["spelt","spelt70","spelt80","wspelt"],GL={strong:1,f00:.85,ap:.7,wheat80:.75,ww:.6,spelt:.55,spelt70:.55,spelt80:.5,wspelt:.4,rye:.1,ryec:.05,semo:.6,t65:.8,t80:.7};
+function gluten(){var a=0;fkeys().forEach(function(k){a+=sh(k)*GL[k]});return a}
+function normFl(){var ks=fkeys(),sum=0;if(!ks.length){S.fl={strong:100};return}ks.forEach(function(k){sum+=S.fl[k]});if(sum<=0){S.fl={strong:100};return}var o=0,mx=null;ks.forEach(function(k){S.fl[k]=Math.round(S.fl[k]*100/sum);o+=S.fl[k];if(mx==null||S.fl[k]>S.fl[mx])mx=k});S.fl[mx]+=100-o}
+function syncH(){if(!S.hman)S.h=recH()}
+function togFl(k){if(S.fl[k]!=null){if(fkeys().length>1){delete S.fl[k];normFl()}}else{var n=fkeys().length,give=n?20:100;if(n)fkeys().forEach(function(x){S.fl[x]=S.fl[x]*(100-give)/100});S.fl[k]=give;normFl()}norm();syncH();if(!S.autoMan)S.auto=bestAuto();draw()}
+function setFp(k,v){v=clamp(+v,0,100);var ks=fkeys().filter(function(x){return x!=k});if(!ks.length)return;var rest=0;ks.forEach(function(x){rest+=S.fl[x]});S.fl[k]=v;if(rest<=0)ks.forEach(function(x){S.fl[x]=(100-v)/ks.length});else ks.forEach(function(x){S.fl[x]=S.fl[x]*(100-v)/rest});normFl();updFl()}
+function updFl(){fkeys().forEach(function(k){var e=document.getElementById("fp_"+k),l=document.getElementById("fv_"+k);if(e)e.value=S.fl[k];if(l)l.textContent=S.fl[k]+"%"});syncH();var gl=document.getElementById("gl");if(gl)gl.innerHTML=glIn();var hv=document.getElementById("hv"),hs=document.getElementById("hs"),hd=document.getElementById("hd");if(hd)hd.innerHTML=hydDesc();if(hv)hv.textContent=S.h+"%";if(hs)hs.value=S.h;out()}
+function setRec(k,v){if(S.fl[k]==null)S.fl[k]=0;setFp(k,v);draw()}
+function setStrong(n){if(S.fl.strong==null)S.fl.strong=0;setFp("strong",n);draw()}
+function glReq(){if((S.t=="loaf"||S.t=="pumpernickel")&&ws(["rye","ryec"])>=.5)return 0;return S.t=="bagel"?.85:["baguette","ciabatta","challah","pizza","brioche","pretzel","fougasse"].indexOf(S.t)>=0?.7:.45}
+function strongNeed(){var q=glReq(),gO=0,o=1-sh("strong");if(!q)return 0;fkeys().forEach(function(k){if(k!="strong")gO+=sh(k)*GL[k]});gO=o>0?gO/o:1;if(gO>=q)return 0;return Math.min(100,Math.ceil((q-gO)/(1-gO)*100/5)*5)}
+function glLbl(g){return g<.5?"חלש":g<.8?"בינוני":"חזק"}
+function glIn(){var g=gluten(),q=glReq();if(!q)return'<div class="glb"><i style="width:'+Math.round(g*100)+'%"></i></div><div class="sm" style="margin-top:4px">בלחם שיפון המבנה נשען על העמילן והמחמצת, לא על הגלוטן.</div>';var ok=g>=q-.02,ql=glLbl(q);return'<div class="glb"><i style="width:'+Math.round(g*100)+'%"></i></div>'+(ok?'<div class="sm" style="margin-top:4px">חוזק הגלוטן: <b>'+glLbl(g)+'</b> ✓ מתאים ל'+T[S.t].n+'</div>':'<div class="sm" style="margin-top:4px;color:var(--wt)">חוזק הגלוטן: <b>'+glLbl(g)+'</b> · ל'+T[S.t].n+' צריך '+(ql!=glLbl(g)?'לפחות '+ql:'גלוטן חזק יותר')+'</div>')}
+function glHtml(){return'<div id="gl" style="margin-top:10px">'+glIn()+'</div>'}
+var ADREC={strong:["sesame","poppy"],ap:["sesame","poppy"],wheat80:["sunf","pump","flax"],ww:["sunf","oats","flax"],spelt:["sunf","sesame","millet"],spelt70:["sunf","sesame","millet"],spelt80:["sunf","sesame","millet"],wspelt:["sunf","flax","millet"],rye:["caraway","sunf","flax"],f00:[],ryec:["sunf","flax"],semo:["sesame"],t65:["sesame","poppy"],t80:["sunf","pump","flax"]};
+function adRec(k){if(S.ad.olive)return k=="rosemary"||k=="herbs";return fkeys().some(function(f){return sh(f)>=.2&&(ADREC[f]||[]).indexOf(k)>=0})}
+function hydRange(){var r=recHx(),t=T[S.t],w=["challah","brioche","bagel","pretzel","kaiser"].indexOf(S.t)>=0?3:5;return[Math.max(t.hr[0],r-w),Math.min(t.hr[1],r+w)]}
+function hydDesc(){var d=S.h-recHx(),x;
+ if(d<-6)x=["נוח מאוד","פירור צפוף ויבש יחסית."];
+ else if(d<-2)x=["נוח לעבודה","פירור צפוף ורך."];
+ else if(d<=3)x=["רך ומעט דביק","פירור אחיד, הטווח הקלאסי."];
+ else if(d<=7)x=["דביק, עובדים בידיים רטובות","פירור פתוח יותר."];
+ else x=["רך מאוד ודביק, נוטה להשתטח","פירור פתוח מאוד."];
+ return'<b>הבצק: '+x[0]+'.</b> '+x[1]}
+function recH(){var t=T[S.t],r=t.h+wadj();return clamp(Math.round(r),t.hr[0],t.hr[1])}
+function recHx(){var p=S.mode=="pre"&&S.pre>=0&&PRE[S.t]&&PRE[S.t][S.pre];return p&&("h" in p[1])?p[1].h:recH()}
+function recM(){var t=T[S.t],d=S.n*S.uw;if(t.mix)return["mixer",S.t=="challah"?"בצק עשיר ודביק, וקשה ללוש ידנית":"בצק קשה ודחוס, ידנית זה מאמץ גדול"];if(d>2500)return["mixer","כמות גדולה של בצק"];return["hand",S.t=="pizza"||S.t=="jbagel"?"לישה ידנית של 8–10 דקות מספיקה":"מספיקים קיפולים עדינים (Stretch & Fold) ואין צורך במיקסר"]}
+function coldOpt(){var c=T[S.t].cold;return c=="no"?null:c}
+function autoOpt(){var t=T[S.t],a=t.auto;if(a=="no")return null;if(sh("rye")>=.5)return null;return(ws(["ww","wspelt","wheat80","spelt80"])>=.5)?"rec":a}
+function norm(){var t=T[S.t],c=coldOpt(),a=autoOpt();if(F00OK.indexOf(S.t)<0&&S.fl.f00!=null){delete S.fl.f00;normFl()}c=coldOpt();a=autoOpt();if(!c)S.cold=false;if(!a)S.auto=false;if(t.meth.indexOf(S.bm)<0)S.bm=t.meth[0];if(!t.ad)S.ad={}}
+var DN={loaf:1,pan:1,rolls:8,challah:2,baguette:3,ciabatta:4,focaccia:1,bagel:6,pita:8,pizza:4,naan:6,brioche:1,rye50:1,multigrain:1,pumpernickel:1,kaiser:8,jbagel:4,pretzel:6,fougasse:2,laffa:4,faranah:2};
+function setType(v){var t=T[v];S.t=v;S.garlic=false;S.mgTop=false;if(!S.pre||S.pre<0)S.seen={};S.uw=t.w;S.fb=t.fb||500;S.po={};S.n=DN[v]||1;S.oil=Math.max(1,t.oilr||2);S.honey=Math.max(1,t.honeyr||2);S.cold=t.cold=="rec";S.auto=t.auto=="rec";S.bm=t.meth[0];if(!t.ad)S.ad={};norm();S.hman=false;S.h=recH();if(!S.autoMan)S.auto=bestAuto();S.m=recM()[0]}
+function lvMap(v){return v=="starter"?(T[S.t].direct?"starter":"levain"):v}
+function pick(k,v){if(k=="cold")S.coldMan=true;if(k=="auto")S.autoMan=true;if(k=="t"){setType(v);S.tSel=true;S.coldMan=false;S.autoMan=false;if(S.lev=="levain"||S.lev=="starter")S.lev=lvMap("starter");S.pre=-1;S.allow=null;if(S.mode=="pre"){S.fSel=false;S.levSel=false;S.fl={strong:100}}}else{S[k]=v;if(k=="lev")syncH()}norm();draw()}
+function chips(k,o,cur){return'<div class="chips">'+Object.keys(o).map(function(x){return'<span class="chip'+(x==cur?' on':'')+'" onclick="pick(\''+k+'\',\''+x+'\')">'+o[x].n+'</span>'}).join('')+'</div>'}
+function exl(o,keys){return S.ex?'<ul class="ex">'+(keys||Object.keys(o)).map(function(x){return'<li><b>'+o[x].n+':</b> '+o[x].d+'</li>'}).join('')+'</ul>':''}
+function bestCold(){var t=T[S.t];if(t.cold=="no")return false;if(t.cold=="rec")return true;return S.lev=="starter"||S.lev=="levain"||S.lev=="pf"}
+function bestAuto(){var a=autoOpt();if(!a)return false;if(a=="rec")return true;return S.h>=72||ws(["ww","wspelt","wheat80","spelt80","t80"])>=.3}
+function yn(k,cur,best,yt,nt){var h='<div class="seg"><span class="'+(cur?'on':'')+'" onclick="pick(\''+k+'\',true)">כן'+(best?'<span class="tg">מומלץ</span>':'')+'</span><span class="'+(!cur?'on':'')+'" onclick="pick(\''+k+'\',false)">לא'+(!best?'<span class="tg">מומלץ</span>':'')+'</span></div>';h+='<div class="ex">'+(cur?yt:nt)+'</div>';return h}
+function preset(i){S.tSel=true;S.levSel=true;var p=window.__sug[i][1];var fl0=JSON.parse(JSON.stringify(S.fl));setType(S.t);S.fl=fl0;norm();S.po=p.po||{};if(p.lev)S.lev=lvMap(p.lev);if(p.pf)S.pf=p.pf;if("cold" in p)S.cold=p.cold;if("auto" in p)S.auto=p.auto;if(p.bm&&T[S.t].meth.indexOf(p.bm)>=0)S.bm=p.bm;S.ad={};if(p.ad&&T[S.t].ad)p.ad.forEach(function(x){S.ad[x]=true});if(p.uw)S.uw=p.uw;if(p.adp)S.adp=p.adp;if("h" in p){S.h=p.h;S.hman=true}else{S.hman=false;S.h=recH()}S.m=recM()[0];norm();draw()}
+function exl1(o,cur){return(S.ex&&o[cur])?'<div class="ex">'+o[cur].d+'</div>':''}
+function TT(){var t=T[S.t],o={},k;for(k in t)o[k]=t[k];for(k in S.po)o[k]=S.po[k];if(S.oilOn&&t.oilOpt)o.fat=Math.max(o.fat,S.oil);if(S.honeyOn&&t.honeyOpt)o.sugar=Math.max(o.sugar,S.honey);return o}
+var PRE={
+ loaf:[["לחם כפרי במחמצת (פאן דה קמפן)",{b:{strong:80,ww:10,rye:10},lev:"starter",cold:true,bm:"pot"}],["בולה מחמצת לבנה",{f:"strong",lev:"starter",cold:true,bm:"pot",h:72}],["לחם לילה (ללא לישה)",{f:"strong",lev:"yeast",cold:true,auto:false,bm:"pot",h:78}],["לחם לבן ביתי בשמרים",{f:"strong",lev:"yeast",cold:false,auto:false,bm:"pot",h:68}],["לחם כפרי בפוליש",{b:{strong:85,ww:15},lev:"pf",pf:"poolish",cold:true,bm:"pot",h:72}],["לחם מחמצת מלא",{f:"ww",s:30,lev:"starter",cold:true,bm:"tin"}],["לחם כוסמין",{f:"spelt80",lev:"starter",cold:true,bm:"pot"}],["לחם אגוזים וצימוקים",{b:{strong:80,ww:20},lev:"starter",cold:true,bm:"pot",ad:["walnut","raisin"],adp:20}],["לחם זיתים",{f:"strong",lev:"starter",cold:true,bm:"pot",ad:["olive"],adp:20,po:{salt:1.8}}],["לחם שיפון-חיטה 50/50 (Mischbrot)",{h:76,f:"rye",s:50,lev:"starter",bm:"stone"}],["לחם שיפון 70/30 (Roggenmischbrot)",{h:78,f:"rye",s:30,lev:"starter",bm:"tin"}],["לחם חיטה-שיפון 70/30 (Weizenmischbrot)",{h:74,f:"rye",s:70,lev:"starter",bm:"stone"}],["לחם שיפון-חיטה עם קימל וזרעים",{h:76,f:"rye",s:50,lev:"starter",bm:"stone",ad:["caraway","sunf","flax"],adp:10}],["מולטי גריין קלאסי (4 קמחים)",{h:75,mg:1,b:{strong:50,ww:20,spelt80:15,rye:15},lev:"starter",bm:"tin",ad:["sunf","flax","oats","sesame"],adp:15}],["לחם כוסמין, שיפון וחיטה (King Ludwig)",{h:74,mg:1,b:{strong:40,spelt80:30,rye:15,ww:15},lev:"starter",bm:"stone",ad:["sunf","flax","sesame"],adp:10}],["שבעה דגנים בשמרים",{h:74,mg:1,b:{strong:60,ww:20,spelt80:10,rye:10},lev:"yeast",bm:"tin",ad:["sunf","flax","oats","millet","sesame"],adp:18}]],
+ pan:[["לחם סנדוויץ׳ לבן",{f:"ap",s:30,lev:"yeast"}],["טוסט חלב ודבש",{f:"strong",lev:"yeast",po:{sugar:6,fat:6,milk:1,hn:1}}],["לחם חלב יפני (שוקופן)",{f:"strong",lev:"yeast",auto:false,h:68,po:{sugar:8,fat:8,milk:1,tz:7,btr:1,bk:{t1:180,m1:35}}}],["תבנית חיטה מלאה",{f:"ww",s:30,lev:"yeast"}],["תבנית כוסמין",{f:"spelt80",lev:"yeast"}],["לחם תבנית במחמצת",{f:"strong",lev:"starter",cold:true}]],
+ rolls:[["לחמניות המבורגר",{f:"strong",lev:"yeast",po:{sugar:5,fat:6},uw:110}],["לחמניות חלב רכות",{f:"ap",s:30,lev:"yeast",po:{sugar:6,fat:6,milk:1}}],["לחמניות חלב יפניות (רביכה)",{f:"strong",lev:"yeast",auto:false,h:66,po:{sugar:10,fat:8,egg:10,milk:1,tz:6,btr:1,bk:{t1:180,m1:17}}}],["לחמניות כוסמין (פוליש)",{f:"spelt70",lev:"pf",pf:"poolish",cold:true,h:70}],["לחמניות מלאות",{f:"ww",s:30,lev:"yeast"}],["לחמניות מחמצת",{f:"strong",lev:"starter",cold:true}]],
+ challah:[["חלה קלאסית",{f:"strong",lev:"yeast"}],["חלה מתוקה",{f:"strong",lev:"yeast",po:{sugar:16,fat:10}}],["חלת כוסמין",{f:"spelt80",s:40,lev:"yeast"}],["חלה בפוליש",{f:"strong",lev:"pf",pf:"poolish"}],["חלה ברביכה (טאנגז׳ונג)",{f:"strong",lev:"yeast",h:60,po:{tz:6}}]],
+ baguette:[["באגט קלאסי בפוליש",{f:"strong",lev:"pf",pf:"poolish",cold:true}],["באגט מחמצת",{f:"strong",lev:"starter",cold:true}],["באגט בקמח 80%",{f:"wheat80",s:30,lev:"pf",pf:"poolish",cold:true}],["באגט כוסמין",{f:"spelt70",s:50,lev:"pf",pf:"poolish"}]],
+ ciabatta:[["ג׳בטה בביגה",{f:"strong",lev:"pf",pf:"biga"}],["ג׳בטה בפוליש",{f:"strong",lev:"pf",pf:"poolish"}],["ג׳בטה מחמצת",{f:"strong",lev:"starter",cold:true}]],
+ focaccia:[["פוקאצ׳ה רומית",{f:"strong",lev:"pf",pf:"biga",cold:true,h:76}],["פוקאצ׳ה גנואזית (גבוהה ורכה)",{f:"strong",lev:"pf",pf:"poolish",cold:true,h:82,po:{fat:8}}],["פוקאצ׳ה במחמצת",{f:"strong",lev:"starter",cold:true}],["פוקאצ׳ה בקמח 00",{f:"f00",lev:"pf",pf:"poolish",cold:true}]],
+ bagel:[["בייגל ניו יורק",{f:"strong",lev:"yeast",cold:true,po:{sugar:3}}],["בייגל מחמצת",{f:"strong",lev:"starter",cold:true}],["בייגל חיטה מלאה",{f:"ww",s:70,lev:"yeast",cold:true}]],
+ pita:[["פיתה קלאסית",{f:"strong",lev:"yeast"}],["פיתה חיטה מלאה",{f:"ww",s:60,lev:"yeast"}],["פיתה כוסמין",{f:"spelt80",s:25,lev:"yeast"}]],
+ pretzel:[["בייגלה קלאסי",{f:"strong",lev:"yeast",cold:true}],["בייגלה בקמח 80%",{f:"wheat80",s:30,lev:"yeast"}],["בייגלה מחמצת",{f:"strong",lev:"starter",cold:true}]],
+ fougasse:[["פוגאס קלאסי בשמן זית",{f:"strong",lev:"yeast"}],["פוגאס בפוליש",{f:"strong",lev:"pf",pf:"poolish",cold:true}],["פוגאס מחמצת",{f:"strong",lev:"starter",cold:true}]],
+ faranah:[["פראנה מרוקאית קלאסית",{f:"strong",lev:"yeast",ad:["sesame"],adp:5}],["פראנה במחמצת",{f:"strong",lev:"starter",cold:true,ad:["sesame"],adp:5}],["פראנה חיטה 80%",{f:"wheat80",lev:"yeast",ad:["sesame"],adp:5}]],
+ laffa:[["לאפה קלאסית",{f:"strong",lev:"yeast"}],["לאפה חיטה מלאה",{f:"ww",s:30,lev:"yeast"}]],
+ pumpernickel:[["פומפרניקל אותנטי (שיפון גרוס 100%)",{f:"ryec",lev:"starter",bm:"tin"}],["פומפרניקל ביתי (100% קמח שיפון)",{f:"rye",lev:"starter",bm:"tin"}]],
+ jbagel:[["בייגלה ירושלמי קלאסי",{f:"strong",lev:"yeast"}],["בייגלה ירושלמי בפוליש",{f:"strong",lev:"pf",pf:"poolish"}]],
+ kaiser:[["קייזר קלאסי",{f:"strong",lev:"yeast"}],["קייזר בקמח T65",{f:"t65",lev:"yeast"}]],
+ naan:[["נאן קלאסי",{f:"ap",lev:"yeast"}],["נאן שום",{f:"ap",lev:"yeast",garlic:1}],["נאן מחמצת",{f:"strong",lev:"starter"}],["נאן חיטה מלאה",{f:"ww",s:30,lev:"yeast"}]],
+ brioche:[["בריוש קלאסי חמאתי",{f:"strong",lev:"yeast",cold:true}],["בריוש קל (פחות חמאה)",{f:"strong",lev:"yeast",cold:true,po:{fat:25,egg:30,sugar:10}}],["בריוש כוסמין",{f:"spelt80",s:40,lev:"yeast",cold:true}],["בריוש בפוליש",{f:"strong",lev:"pf",pf:"poolish",cold:true}]],
+ pizza:[["פיצה נפוליטנית",{f:"f00",lev:"pf",pf:"poolish",cold:true,h:66,bm:"stone",oil:2,honey:1,po:{salt:2.5,bk:{t1:250,m1:8}}}],["פיצה ניו יורק",{f:"strong",lev:"pf",pf:"poolish",cold:true,h:62,bm:"stone",uw:280,po:{fat:3,sugar:2,bk:{t1:260,m1:10}}}],["פיצה רומית בתבנית (אל טאליו)",{f:"strong",lev:"pf",pf:"biga",cold:true,h:80,bm:"tin",uw:400,po:{fat:3,bk:{t1:250,m1:18}}}],["פיצה דטרויט (תבנית עמוקה)",{f:"strong",lev:"pf",pf:"biga",cold:true,h:70,bm:"tin",uw:450,po:{fat:4,bk:{t1:245,m1:18}}}],["פיצה סיציליאנית עבה",{f:"strong",lev:"pf",pf:"biga",cold:true,h:72,bm:"tin",uw:450,po:{fat:4,bk:{t1:240,m1:22}}}]]};
+var PD={"לחם כפרי במחמצת (פאן דה קמפן)": "קרום עבה, פירור פתוח וטעם חמצמץ עדין, עם נגיעה של מלא ושיפון.", "בולה מחמצת לבנה": "הכיכר הקלאסית של מאפיות המחמצת: פירור אוורירי ומבריק.", "לחם לילה (ללא לישה)": "ערבוב של 5 דקות והתפחה ארוכה. הכי קל, עם תוצאה של מאפייה.", "לחם לבן ביתי בשמרים": "לחם של יום אחד, פשוט ובטוח למתחילים.", "לחם כפרי בפוליש": "טעם עמוק בלי מחמצת, בזכות הבצק המקדים.", "לחם מחמצת מלא": "חיטה מלאה: טעם אגוזי ופירור לח.", "לחם כוסמין": "טעם אגוזי ועדין ופירור רך.", "לחם אגוזים וצימוקים": "קלאסיקה צרפתית, מתאים לגבינות.", "לחם זיתים": "מחמצת עם זיתי קלמטה. מלח מופחת, כי הזיתים מלוחים.", "לחם סנדוויץ׳ לבן": "לחם תבנית רך ואחיד לכריכים ולטוסט.", "טוסט חלב ודבש": "רך ומתקתק, עם חלב ודבש וקרום דק וזהוב.", "לחם חלב יפני (שוקופן)": "לחם חלב יפני ברביכה: רך מאוד וסיבי, נקרע לרצועות ונשאר טרי כמה ימים.", "תבנית חיטה מלאה": "לחם תבנית מלא ומזין, ועדיין רך.", "תבנית כוסמין": "לחם תבנית רך עם טעם אגוזי עדין.", "לחם תבנית במחמצת": "לחם כריכים עם טעם עמוק ושמירה ארוכה.", "לחמניות המבורגר": "רכות ויציבות, מחזיקות קציצה ורטבים.", "לחמניות חלב רכות": "אווריריות ומתקתקות, לארוחת בוקר.", "לחמניות חלב יפניות (רביכה)": "רכות כמו ענן ונשארות טריות כמה ימים. מתאימות גם כלחמניות המבורגר.", "לחמניות כוסמין (פוליש)": "טעם אגוזי ופירור רך בזכות הפוליש.", "לחמניות מלאות": "לחמניות חיטה מלאה, משביעות.", "לחמניות מחמצת": "קרום פריך דק וטעם חמצמץ עדין.", "חלה קלאסית": "חלת שבת רכה וזהובה, מתוקה במידה.", "חלה מתוקה": "יותר סוכר ושמן: רכה ועשירה, כמעט כמו עוגה.", "חלת כוסמין": "טעם אגוזי ומרקם מעט צפוף יותר.", "חלה בפוליש": "טעם עמוק יותר, ונשארת טרייה זמן רב.", "חלה ברביכה (טאנגז׳ונג)": "רביכה יפנית: חלה רכה וסיבית במיוחד, שנשארת טרייה 3–4 ימים.", "באגט קלאסי בפוליש": "הבאגט הצרפתי: קרום דק ופריך ופירור פתוח.", "באגט מחמצת": "טעם חמצמץ וקרום עבה יותר.", "באגט בקמח 80%": "יותר טעם וסיבים, פירור מעט צפוף.", "באגט כוסמין": "טעם אגוזי. בצק עדין שדורש עיצוב זהיר.", "ג׳בטה בביגה": "הקלאסית האיטלקית: חורים גדולים וקרום דק.", "ג׳בטה בפוליש": "בצק נמתח יותר ופירור מעט רך יותר.", "ג׳בטה מחמצת": "טעם חמצמץ ושמירה ארוכה.", "פוקאצ׳ה רומית": "דקה יחסית, פריכה מבחוץ ואוורירית מבפנים.", "פוקאצ׳ה גנואזית (גבוהה ורכה)": "הרבה שמן זית: רכה וגבוהה עם תחתית פריכה.", "פוקאצ׳ה במחמצת": "טעם עמוק ומרקם לעיס.", "פוקאצ׳ה בקמח 00": "פירור עדין ורך במיוחד.", "בייגל ניו יורק": "לעיס וצפוף עם קרום מבריק, אחרי בישול במים.", "בייגל מחמצת": "טעם חמצמץ ולעיסות גבוהה.", "בייגל חיטה מלאה": "טעם אגוזי ומשביע.", "פיתה קלאסית": "פיתה עם כיס, רכה ומתנפחת.", "פיתה חיטה מלאה": "יותר טעם וסיבים, מתנפחת מעט פחות.", "פיתה כוסמין": "טעם אגוזי ומרקם רך.", "בייגלה קלאסי": "בייגלה בווארי עם קרום חום מבריק ומלח גס.", "בייגלה בקמח 80%": "טעם עשיר יותר ומרקם מעט צפוף.", "בייגלה מחמצת": "טעם עמוק ולעיס.", "פוגאס קלאסי בשמן זית": "לחם פרובנסלי שטוח בצורת עלה, פריך ועם עשבי תיבול.", "פוגאס בפוליש": "טעם עמוק ובצק שנמתח בקלות.", "פוגאס מחמצת": "טעם חמצמץ ופריכות גבוהה.", "פראנה מרוקאית קלאסית": "לחם שטוח ועבה עם שומשום ואניס, רך מבפנים.", "פראנה במחמצת": "טעם עמוק יותר ושמירה ארוכה.", "פראנה חיטה 80%": "טעם עשיר וצבע כהה יותר.", "לאפה קלאסית": "לחם שטוח, דק וגמיש לעטיפה.", "לאפה חיטה מלאה": "יותר טעם, מעט פחות גמישה.", "מולטי גריין קלאסי (4 קמחים)": "ארבעה קמחים ותערובת זרעים: טעם אגוזי ופירור לח.", "לחם כוסמין, שיפון וחיטה (King Ludwig)": "לחם בווארי מכוסמין, שיפון וחיטה, עם זרעים.", "שבעה דגנים בשמרים": "גרסה מהירה בשמרים עם חמישה סוגי זרעים ודגנים.", "לחם שיפון-חיטה 50/50 (Mischbrot)": "הלחם הגרמני הנפוץ: חמצמץ, לח ועם קרום עבה.", "לחם שיפון 70/30 (Roggenmischbrot)": "יותר שיפון: כהה, צפוף וחמצמץ.", "לחם חיטה-שיפון 70/30 (Weizenmischbrot)": "יותר חיטה: אוורירי וקל יותר.", "לחם שיפון-חיטה עם קימל וזרעים": "עם קימל וזרעים, בסגנון מאפיות גרמניות.", "פומפרניקל אותנטי (שיפון גרוס 100%)": "שיפון גרוס בלבד ואפייה של 12–16 שעות: כהה ומתקתק.", "פומפרניקל ביתי (100% קמח שיפון)": "קמח שיפון במקום גרוס: פירור אחיד יותר.", "קייזר קלאסי": "לחמנייה וינאית בצורת כוכב, עם קרום דק ופריך.", "קייזר בקמח T65": "טעם עדין יותר ופירור רך.", "נאן קלאסי": "רך וגמיש עם בועות חרוכות.", "נאן שום": "נאן עם שום קצוץ ומריחת חמאת שום חמה, הגרסה הפופולרית במסעדות.", "נאן מחמצת": "טעם חמצמץ עדין.", "נאן חיטה מלאה": "טעם אגוזי ומשביע.", "בריוש קלאסי חמאתי": "עשיר מאוד בחמאה וביצים, רך כמו עוגה.", "בריוש קל (פחות חמאה)": "פחות חמאה: קל יותר לעבודה ועדיין רך.", "בריוש כוסמין": "טעם אגוזי עדין.", "בריוש בפוליש": "טעם עמוק ושמירה ארוכה.", "פיצה נפוליטנית": "שוליים תפוחים ובסיס דק ורך, מותאמת לתנור ביתי.", "פיצה ניו יורק": "גדולה ודקה, נקפלת ביד, עם קרום פריך.", "פיצה רומית בתבנית (אל טאליו)": "בתבנית: אוורירית ופריכה, נחתכת לריבועים.", "פיצה דטרויט (תבנית עמוקה)": "עבה, עם שוליים פריכים מגבינה מקורמלת.", "בייגלה ירושלמי קלאסי": "טבעת מוארכת ורכה בשומשום, כמו בשוק. אופים בחום גבוה, בלי בישול.", "בייגלה ירושלמי בפוליש": "טעם עמוק יותר ונשארת רכה זמן רב.", "פיצה סיציליאנית עבה": "עבה ורכה, דומה לפוקאצ׳ה."};
+var FAM=[["strong"],["ap"],["t65"],["wheat80","ww","t80"],["spelt","spelt70","spelt80","wspelt"],["rye","ryec"],["f00"],["semo"]];
+function fam(f){for(var i=0;i<FAM.length;i++)if(FAM[i].indexOf(f)>=0)return FAM[i];return[f]}
+function addFl(t,name,fl){PRE[t].forEach(function(x){if(x[0].indexOf(name)==0)x[1].fl=fl})}
+addFl("loaf","בולה",["strong","ap"]);addFl("loaf","לחם לילה",["strong","ap"]);addFl("pan","לחם סנדוויץ׳",["ap","strong"]);addFl("pan","טוסט",["strong","ap"]);addFl("pan","לחם תבנית במחמצת",["strong","ap"]);
+addFl("rolls","לחמניות המבורגר",["strong","ap"]);addFl("rolls","לחמניות חלב",["ap","strong"]);addFl("rolls","לחמניות מחמצת",["strong","ap"]);addFl("challah","חלה קלאסית",["strong","ap"]);addFl("challah","חלה מתוקה",["strong","ap"]);addFl("challah","חלה בפוליש",["strong","ap"]);
+addFl("pita","פיתה קלאסית",["strong","ap","f00"]);addFl("naan","נאן קלאסי",["ap","strong"]);addFl("laffa","לאפה קלאסית",["strong","ap"]);addFl("fougasse","פוגאס קלאסי",["strong","ap"]);addFl("pretzel","בייגלה קלאסי",["strong"]);addFl("naan","נאן מחמצת",["strong","ap"]);addFl("brioche","בריוש קלאסי",["strong","ap"]);addFl("brioche","בריוש קל",["strong","ap"]);addFl("brioche","בריוש בפוליש",["strong","ap"]);addFl("focaccia","פוקאצ׳ה רומית",["strong","f00"]);addFl("focaccia","פוקאצ׳ה במחמצת",["strong","f00"]);addFl("pizza","פיצה נפוליטנית",["f00","strong"]);addFl("pizza","פיצה רומית",["strong","f00"]);
+var BN={ap:"פירור רך ואוורירי",ww:"טעם מלא ואגוזי",rye:"טעם עמוק וחמצמץ",spelt80:"טעם אגוזי ורך",spelt70:"טעם אגוזי עדין",wheat80:"טעם עשיר וקל",semo:"קרום פריך וצבע צהוב"};
+var BCAP={loaf:{ww:30,rye:25,spelt80:30,wheat80:40},pan:{ww:40,wheat80:40,spelt80:30},rolls:{ww:30,spelt70:40,wheat80:30},challah:{spelt80:30,ww:15},brioche:{spelt80:20},baguette:{ww:15,rye:10,spelt70:20},ciabatta:{ww:15,wheat80:25},focaccia:{ww:20,semo:20,spelt70:30},bagel:{ww:20,wheat80:30},pretzel:{wheat80:30,rye:15},pita:{ww:40,wheat80:40,spelt80:30},laffa:{ww:30,semo:25},naan:{ww:30,wheat80:30},kaiser:{ww:20,wheat80:30},jbagel:{ap:30},rye50:{},multigrain:{ww:20,spelt80:20,rye:15},pumpernickel:{},pizza:{ww:15,semo:20,spelt70:25},fougasse:{ww:15,wheat80:25,rye:10},faranah:{semo:25,wheat80:30}};
+function sn(k){return F[k].n.replace(" (חזק)","")}
+function blendList(){var d=dom(),cap=BCAP[S.t]||{},o=[];if(!d||d=="rye"||d=="semo")return o;var st=F[d].add>0?Math.min(40,Math.round(F[d].add/5)*5):0;
+ Object.keys(cap).forEach(function(x){if(x==d)return;var pc=cap[x],bl={},useSt=(d!="strong"&&st>0),rest=100-pc-(useSt?st:0);if(rest<=0)return;bl[d]=rest;if(useSt)bl.strong=st;bl[x]=pc;o.push([rest+"% "+sn(d)+(useSt?" + "+st+"% "+sn("strong"):"")+" + "+pc+"% "+sn(x),bl,BN[x]])});return o.slice(0,4)}
+function preBlend(p){if(p.b)return JSON.parse(JSON.stringify(p.b));var f=p.f||"strong",sv=p.s||0,b={};if(f=="strong"||sv<=0)b[f]=100;else{b[f]=100-sv;b.strong=sv}return b}
+function preAllow(p){if(p.b)return Object.keys(F);var f=p.f||"strong",a=(p.fl||fam(f)).slice();if(f=="rye")["strong","wheat80","ww","t65","ap"].forEach(function(x){a.push(x)});else if(f=="f00")["strong","t65"].forEach(function(x){a.push(x)});else["strong","ap","t65"].forEach(function(x){a.push(x)});if(f=="strong")["wheat80","ww","spelt70","spelt80","semo","t80"].forEach(function(x){a.push(x)});return a.filter(function(x,i){return a.indexOf(x)==i})}
+function pickMode(m){S.mode=m;S.showSug=false;S.preN="";if(m=="pre"){S.pre=-1;S.fSel=false;S.levSel=false;S.allow=null;S.fl={strong:100}}else{S.pre=-1;S.allow=null}draw()}
+var PREAL={"באגט חצי מלא":"באגט בקמח 80%","בייגלה חצי מלא":"בייגלה בקמח 80%","פומפרניקל ביתי (שיפון מלא 100%)":"פומפרניקל ביתי (100% קמח שיפון)","ביגלה ירושלמי קלאסי":"בייגלה ירושלמי קלאסי","ביגלה ירושלמי בפוליש":"בייגלה ירושלמי בפוליש"};
+function fixPre(nm){if(S.mode!="pre"||!PRE[S.t])return;nm=S.preN||nm;if(!nm)return;nm=PREAL[nm]||nm;for(var j=0;j<PRE[S.t].length;j++)if(PRE[S.t][j][0]==nm){S.pre=j;S.preN=nm;return}}
+function applyPre(v){if(v==="")return;var i=+v,p=PRE[S.t][i][1],m=S.mode,t0=S.t;setType(t0);S.mode=m;S.tSel=true;S.pre=i;S.preN=PRE[t0][i][0];S.fl=preBlend(p);S.allow=preAllow(p);S.fSel=true;S.levSel=true;norm();S.po=p.po||{};S.garlic=!!p.garlic;S.mgTop=!!p.mg;S.oilOn=!!p.oil;if(p.oil)S.oil=p.oil;S.honeyOn=!!p.honey;if(p.honey)S.honey=p.honey;if(p.lev)S.lev=lvMap(p.lev);if(p.pf)S.pf=p.pf;if("cold" in p)S.cold=p.cold;if("auto" in p)S.auto=p.auto;if(p.bm&&T[S.t].meth.indexOf(p.bm)>=0)S.bm=p.bm;S.ad={};if(p.ad&&T[S.t].ad)p.ad.forEach(function(x){S.ad[x]=true});if(p.uw)S.uw=p.uw;if(p.adp)S.adp=p.adp;if("h" in p){S.h=p.h;S.hman=true}else{S.hman=false;S.h=recH()}S.m=recM()[0];norm();draw()}
+function applyBlend(i){var b=window.__bl[i][1];S.showSug=false;S.fl=JSON.parse(JSON.stringify(b));normFl();norm();syncH();if(!S.autoMan)S.auto=bestAuto();draw()}
+function recLev(){var t=S.t;if(t=="pumpernickel")return["starter","פומפרניקל נעשה במחמצת שיפון: טעם עמוק ושימור ארוך"];if(sh("rye")>=.3)return["starter","שיפון מעל 30% נהנה מחומציות המחמצת"];if(ws(["ww","wspelt","wheat80","spelt80"])>=.4&&["loaf","baguette","ciabatta","focaccia","fougasse"].indexOf(t)>=0)return["starter","קמחים מלאים נהנים ממחמצת (לביין): טעם עדין ובצק גמיש"];var m={baguette:["pf","פוליש נותן טעם ופירור פתוח"],ciabatta:["pf","ביגה או פוליש הם הדרך הקלאסית לג׳בטה"],fougasse:["pf","פוליש נותן טעם ופירור פתוח"],loaf:["starter","לחם כפרי קלאסי במחמצת"],pizza:["pf","ביגה או פוליש, עם התפחה קרה. טעם עמוק, פירור אוורירי ובצק קל לעיבוד"],focaccia:["pf","פוליש או ביגה, עם התפחה קרה. טעם עמוק ופירור אוורירי"],pan:["pf","פוליש: טעם עשיר, פירור רך ולחם שנשאר טרי יותר"],rolls:["pf","פוליש: טעם עשיר, פירור רך ולחמניות שנשארות טריות יותר"],kaiser:["pf","פוליש: טעם עשיר וקרום פריך יותר"],challah:["pf","פוליש: טעם עמוק וחלה רכה שנשארת טרייה יותר"]};return m[t]||["yeast","שמרים: פשוט ויציב לבצק הזה"]}
+function sugList(){var d=dom(),l=(PRE[S.t]||[]).filter(function(x){var c=x[1].fl||fam(x[1].f);return fkeys().some(function(k){return sh(k)>=.3&&c.indexOf(k)>=0})}),n=T[S.t].n;
+ var g=[[n+" בתערובת שבחרת: מחמצת והתפחה קרה",{lev:"starter",cold:true,generic:1}],[n+" בתערובת שבחרת: שמרים, יום אחד",{lev:"yeast",cold:false,generic:1}]];
+ return{spec:l,gen:g,all:l.concat(g)}}
+function fInfo(k){S.fi=S.fi||{};S.fi[k]=!S.fi[k];draw()}
+function ddOpen(id,o){S.dd[id]=o;if(o&&id=='f'&&S.showSug){S.showSug=false;draw()}}
+function togSug(){S.showSug=!S.showSug;if(S.showSug)S.dd.f=false;draw();var e=document.getElementById('sugb');if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function sugBlock(){if(!S.showSug)return'';var bl=blendList();window.__bl=bl;if(!bl.length)return'<div class="mut sm" style="margin-top:8px">אין שילובים מומלצים נוספים לקמח הזה.</div>';return'<div id="sugb" style="margin-top:10px"><div class="hs">'+bl.map(function(x,j){return'<span class="chip sg" onclick="applyBlend('+j+')">'+x[0]+'<br><small>'+x[2]+'</small></span>'}).join('')+'</div><div class="mut sm" style="margin-top:4px">לחיצה על הצעה מחליפה את התערובת.</div></div>'}
+function adKeys(){return Object.keys(S.ad).filter(function(k){return S.ad[k]})}
+function togAd(k){S.ad[k]=!S.ad[k];draw()}
+function selH(opts,cur,ph,fn,rec){var h='<select class="sl" onchange="'+fn+'(this.value)">';if(ph)h+='<option value=""'+(cur?'':' selected')+'>'+ph+'</option>';Object.keys(opts).forEach(function(k){h+='<option value="'+k+'"'+(k==cur?' selected':'')+'>'+opts[k].n+(k==rec?' (מומלץ)':'')+'</option>'});return h+'</select>'}
+function onT(v){if(v)pick("t",v)}
+function onF(v){if(v)fAdd(v)}
+function onL(v){if(v){S.lev=lvMap(v);S.levSel=true;syncH();norm();if(!S.coldMan)S.cold=bestCold();if(!S.autoMan)S.auto=bestAuto();norm();draw()}}
+function onPf(v){S.pf=v;draw()}
+function onM(v){S.m=v;draw()}
+function onBm(v){S.bm=v;draw()}
+function onOv(v){S.oven=v;draw()}
+function onAd(v){if(v){S.ad[v]=true;draw()}}
+function maxF(){return T[S.t].mf4?4:3}
+function fAdd(k){S.dd.f=false;if(!S.fSel){S.fl={};S.fl[k]=100;S.fSel=true}else if(S.fl[k]==null){if(fkeys().length>=maxF())return;var n=fkeys().length,give=n?20:100;fkeys().forEach(function(x){S.fl[x]=S.fl[x]*(100-give)/100});S.fl[k]=give;normFl()}norm();syncH();if(!S.autoMan)S.auto=bestAuto();draw()}
+function fRem(k){if(fkeys().length>1){delete S.fl[k];normFl();norm();syncH();draw()}else{S.fSel=false;S.fl={strong:100};draw()}}
+function fTog(k){if(S.fSel&&S.fl[k]!=null)fRem(k);else fAdd(k)}
+function aTog(k){S.ad[k]=!S.ad[k];draw()}
+function setYt(v){S.yt=v;draw()}
+function resetAll(){S=JSON.parse(S0);S.h=recH();S.m=recM()[0];norm();draw();window.scrollTo(0,0)}
+function honeyT(v){S.honeyOn=v;draw()}
+function honeyS(v){S.honey=+v;var e=document.getElementById("hnv");if(e)e.textContent=S.honey+"%";out()}
+function oilT(v){S.oilOn=v;draw()}
+function oilS(v){S.oil=+v;var e=document.getElementById("ov");if(e)e.textContent=S.oil+"%";out()}
+function skipF(){return S.t=="brioche"||(S.oilOn&&T[S.t].oilOpt)}
+function ddHtml(id,label,items,checked,note){return'<details class="dd"'+(S.dd[id]?' open':'')+' ontoggle="ddOpen(\''+id+'\',this.open)"><summary>'+label+'</summary><div class="ddb">'+items.map(function(x){return'<label class="ddi"><input type="checkbox" '+(checked[x[0]]?'checked ':'')+(x[2]?'disabled ':'')+'onchange="'+id+'Tog(\''+x[0]+'\')"> '+x[1]+'</label>'}).join('')+(note?'<div class="mut sm">'+note+'</div>':'')+'</div></details>'}
+function pagesL(){var t=T[S.t],c=coldOpt(),a=autoOpt(),rm=recM(),P=[],pre=S.mode=="pre";
+ var types={};Object.keys(T).forEach(function(k){types[k]={n:T[k].n,d:T[k].d}});
+ var tg='<select class="sl" onchange="onT(this.value)"><option value=""'+(S.tSel?'':' selected')+'>בחר…</option>'+TGR.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].filter(function(k){return T[k]}).map(function(k){return'<option value="'+k+'"'+(S.tSel&&S.t==k?' selected':'')+'>'+T[k].n+'</option>'}).join('')+'</optgroup>'}).join('')+'</select>';
+ P.push({k:"type",t:"סוג המאפה",ok:S.tSel,h:tg+(S.tSel?exl1(types,S.t):'')});
+ if(!S.tSel)return P;
+ P.push({k:"mode",t:"איך להתחיל?",ok:!!S.mode,h:'<div class="seg"><span class="'+(S.mode=="pre"?'on':'')+'" onclick="pickMode(\'pre\')">מתכון מוכן</span><span class="'+(S.mode=="custom"?'on':'')+'" onclick="pickMode(\'custom\')">הרכבה עצמית</span></div>'+(S.mode?'<div class="ex">'+(S.mode=="pre"?'בוחרים מתכון, וכל ההגדרות כבר מוכנות.':'בונים מתכון משלכם, עם המלצה בכל שלב.')+'</div>':'')+''});
+ if(!S.mode)return P;
+ if(pre){var card=function(x,j){var d=presetDiff(S.t,j);return'<div class="pc'+(S.pre==j?' on':'')+'" onclick="applyPre(\''+j+'\')"><div class="pt"><span class="pn">'+x[0]+'</span><span class="tg">'+DF[d][0]+'</span></div>'+(PD[x[0]]?'<div class="pd">'+PD[x[0]]+'</div>':'')+'</div>'},PL=(PRE[S.t]||[]).map(function(x,j){return[x,j]}),cards;
+  if(S.t=="loaf"){cards=[["מחמצת",["starter","levain"]],["שמרים",["yeast"]],["בצק מקדים",["pf"]]].map(function(g){var a=PL.filter(function(z){return g[1].indexOf(z[0][1].lev||"yeast")>=0});return a.length?'<h4>'+g[0]+'</h4>'+a.map(function(z){return card(z[0],z[1])}).join(''):''}).join('')}else cards=PL.map(function(z){return card(z[0],z[1])}).join('');
+  P.push({k:"pre",t:"בחירת מתכון",ok:S.pre>=0,h:cards})}
+ var flow=S.mode=="custom"||S.pre>=0;if(!flow)return P;
+ var flours={};Object.keys(F).forEach(function(k){if((k!="f00"||F00OK.indexOf(S.t)>=0)&&(!pre||!S.allow||S.allow.indexOf(k)>=0))flours[k]=F[k]});
+ var full=S.fSel&&fkeys().length>=maxF(),items=Object.keys(flours).map(function(k){return[k,F[k].n,full&&S.fl[k]==null]}),fh='';
+ if(!S.fSel){if(!pre&&t.mf)fh+='<div class="rec" style="margin:0 0 10px"><span><b>מומלץ</b>'+t.mf+'</span></div>';fh+=ddHtml("f","בחר קמח…",items,{},"אפשר לסמן כמה סוגים (עד "+maxF()+").")}
+ else{var ks=fkeys().sort(function(x,y){return S.fl[y]-S.fl[x]}),m=ks.length>1;S.fi=S.fi||{};
+  fh+=ks.map(function(k){return'<div class="fr"><div class="row"><b>'+F[k].n+'</b><button class="ib" onclick="fInfo(\''+k+'\')" aria-label="מידע"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button><b id="fv_'+k+'" style="margin-inline-start:auto">'+S.fl[k]+'%</b><button class="ib xb" onclick="fRem(\''+k+'\')" aria-label="הסר"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>'+(m?'<input type="range" id="fp_'+k+'" min="0" max="100" step="5" value="'+S.fl[k]+'" oninput="setFp(\''+k+'\',this.value)" onchange="draw()">':'')+(S.fi[k]?'<div class="ex" style="margin-top:4px">'+F[k].d+'</div>':'')+'</div>'}).join('');
+  fh+=glHtml();
+  var need=Math.max(glReq()?Math.round(wadd()/5)*5:0,strongNeed()),cur=S.fl.strong||0;
+  if(need>cur+5)fh+='<div class="rec"><span><b>מומלץ</b>לשלב כ-'+need+'% קמח חזק (כרגע '+cur+'%)</span><button class="lnk" onclick="setStrong('+need+')">החל</button></div>';
+  var rf=t.rf;if(rf)Object.keys(rf).forEach(function(k){if((S.fl[k]||0)+5<=rf[k])fh+='<div class="rec"><span><b>מומלץ</b>ל'+t.n+': כ-'+rf[k]+'% '+F[k].n+'</span><button class="lnk" onclick="setRec(\''+k+'\','+rf[k]+')">החל</button></div>'});
+  fh+='<div class="fa">'+ddHtml("f",full?"קמחים ("+ks.length+"/"+maxF()+")":"＋ הוסף קמח",items,S.fl,full?"אפשר לשלב עד "+maxF()+" סוגי קמח. להחלפה, הסר סוג.":"אפשר לשלב עד "+maxF()+" סוגי קמח.")+(!pre?'<button class="chip sg" onclick="togSug()"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>'+(S.showSug?'הסתר הצעות':'הצע שילובים')+'</button>':'')+'</div>'+(!pre?sugBlock():'')}
+ P.push({k:"flour",t:"סוג הקמח",ok:S.fSel,skip:pre,h:fh});
+ if(!S.fSel)return P;
+ var pm=S.mode=="pre"&&S.pre>=0,lh=selH(L,S.levSel?(S.lev=="levain"?"starter":S.lev):"","בחר…","onL",pm?"":recLev()[0])+(pm?'':'<div class="rec"><span><b>מומלץ</b>'+L[recLev()[0]].n+': '+recLev()[1]+'</span></div>');
+ if(S.levSel){lh+=exl1(L,S.lev=="levain"?"starter":S.lev);if(S.lev=="pf")lh+='<h4>סוג בצק מקדים</h4>'+selH(PF,S.pf,"","onPf")+exl1(PF,S.pf);if(S.lev=="yeast"||S.lev=="pf")lh+='<h4>סוג שמרים</h4><div class="seg"><span class="'+(S.yt!="fresh"?'on':'')+'" onclick="setYt(\'dry\')">יבשים</span><span class="'+(S.yt=="fresh"?'on':'')+'" onclick="setYt(\'fresh\')">טריים</span></div>'+(S.yt=="fresh"?'<div class="ex">שמרים טריים: פי 3 ממשקל השמרים היבשים. מפוררים לתוך המים.</div>':'');
+  
+  if(S.mode=="pre")lh+=(coldOpt()?(function(){var sh=NFT.concat(["pan"]).indexOf(S.t)>=0,b=pm?S.cold:bestCold(),cur=!S.cold?"no":(sh&&S.cw=="shaped")?"shaped":"bulk",tg='<span class="tg">מומלץ</span>',o=function(k,l,r){return'<span class="'+(cur==k?'on':'')+'" onclick="setCold(\''+k+'\')">'+l+(r?tg:'')+'</span>'};return'<h4>התפחה קרה (מקרר)</h4><div class="seg">'+o("no","בלי",!b)+o("bulk",sh?"לפני העיצוב":"כן",b)+(sh?o("shaped","אחרי העיצוב",false):'')+'</div><div class="ex">'+(cur=="no"?'<b>יתרון:</b> מתכון של יום אחד, בלי לתכנן מראש. <b>חסרון:</b> טעם פחות עמוק ולוח זמנים צפוף.':cur=="shaped"?'<b>יתרון:</b> ביום האפייה אופים ישר מהמקרר, והקרום מבריק ופריך. <b>חסרון:</b> מעצבים כבר ביום הראשון, וצריך מקום במקרר לסל או לתבנית.':sh?'<b>יתרון:</b> טעם עמוק, ובצק קר קל לעיצוב למחרת. <b>חסרון:</b> אחרי העיצוב צריך עוד 1–2 שעות התפחה לפני האפייה.':'<b>יתרון:</b> טעם עמוק ולוח זמנים גמיש. <b>חסרון:</b> צריך לתכנן יום מראש.')+'</div>'})():'');
+  if(a)lh+='<h4>אוטוליזה</h4>'+yn("auto",S.auto,pm?S.auto:bestAuto(),"מערבבים קמח ומים בלבד ומנחים 30–60 דקות: פחות לישה, בצק גמיש וקל לעבודה.","מערבבים את כל המרכיבים יחד מההתחלה.")}
+ P.push({k:"lev",t:"התפחה",ok:S.levSel,skip:pre,h:lh});
+ if(!S.levSel)return P;
+ var r=recHx(),hr=hydRange();
+ P.push({k:"hyd",t:"הידרציה"+((t.egg>=10||t.fat>=25)?" כוללת":""),ok:true,skip:pre,h:((t.egg>=10||t.fat>=25)?'<div class="mut sm">מים + הנוזלים שבביצים, בחלב ובחמאה.</div>':'')+'<b id="hv" class="big">'+S.h+'%</b><input type="range" id="hs" min="'+t.hr[0]+'" max="'+t.hr[1]+'" value="'+S.h+'" oninput="setH(this.value)"><div class="ex" id="hd">'+hydDesc()+'</div><div class="rec"><span><b>מומלץ</b>'+hr[0]+'–'+hr[1]+'%</span>'+(S.h!=r?'<button class="lnk" onclick="setH('+r+',1)">החל '+r+'%</button>':'')+'</div>'});
+ var xh='';
+ if(t.ad){var ai=Object.keys(AD).map(function(k){return[k,AD[k].n+(adRec(k)?'<span class="tg">מומלץ</span>':'')]});xh+='<h4>דגנים וזרעים</h4>'+ddHtml("a",adKeys().length?'נבחרו: '+adKeys().map(function(k){return AD[k].n}).join(", "):"הוסף…",ai,S.ad,"אפשר לסמן כמה.");
+  var shk=adKeys().filter(function(k){return!AD[k].pct});if(shk.length)xh+='<div class="row" style="margin-top:8px"><b id="av">'+S.adp+'%</b><span class="mut sm">מסך הקמח (מומלץ 10–20%)</span></div><input type="range" min="5" max="35" step="5" value="'+S.adp+'" oninput="setA(this.value)">';
+  if(adKeys().some(function(k){return AD[k].soak>0}))xh+='<div class="ex">זרעים רכים מושרים מראש, והמערכת מחשבת את מי ההשרייה.</div>';
+  if(adKeys().some(function(k){return AD[k].pct}))xh+='<div class="ex">רוזמרין ועשבי תיבול: כ-1% מהקמח, בנפרד מהאחוז של שאר התוספות.</div>'}
+ if(t.oilOpt){xh+='<h4>שמן זית</h4><div class="seg"><span class="'+(S.oilOn?'on':'')+'" onclick="oilT(true)">כן</span><span class="'+(!S.oilOn?'on':'')+'" onclick="oilT(false)">לא</span></div>';
+  if(S.oilOn)xh+='<div class="row" style="margin-top:10px"><b id="ov">'+S.oil+'%</b><span class="mut sm">מהקמח</span></div><input type="range" min="1" max="6" step=".5" value="'+S.oil+'" oninput="oilS(this.value)"><div class="rec"><span><b>מומלץ</b>כ-'+t.oilr+'% מהקמח</span></div>';
+  xh+='<div class="ex">פירור רך וטריות ארוכה. מעל 5% מאט את ההתפחה.</div>'}
+ if(t.honeyOpt){xh+='<h4>דבש</h4><div class="seg"><span class="'+(S.honeyOn?'on':'')+'" onclick="honeyT(true)">כן</span><span class="'+(!S.honeyOn?'on':'')+'" onclick="honeyT(false)">לא</span></div>';
+  if(S.honeyOn)xh+='<div class="row" style="margin-top:10px"><b id="hnv">'+S.honey+'%</b><span class="mut sm">מהקמח</span></div><input type="range" min="1" max="8" step=".5" value="'+S.honey+'" oninput="honeyS(this.value)"><div class="rec"><span><b>מומלץ</b>כ-'+t.honeyr+'% מהקמח</span></div>';
+  xh+='<div class="ex">מתיקות עדינה וקרום זהוב שמכהה מהר.</div>'}
+ if(xh)P.push({k:"extra",t:"תוספות (לא חובה)",ok:true,h:xh});
+ var bmo={};t.meth.forEach(function(k){bmo[k]=BM[k]});
+ P.push({k:"bake",t:"הכנה ואפייה",ok:true,h:'<h4>אופן ההכנה</h4><div class="seg"><span class="'+(S.m=="hand"?'on':'')+'" onclick="onM(\'hand\')">ידני'+(rm[0]=="hand"?'<span class="tg">מומלץ</span>':'')+'</span><span class="'+(S.m=="mixer"?'on':'')+'" onclick="onM(\'mixer\')">מיקסר'+(rm[0]=="mixer"?'<span class="tg">מומלץ</span>':'')+'</span></div><div class="ex">'+(S.m==rm[0]?rm[1]:S.m=="mixer"?"לישה במיקסר: מהירה ונוחה, ומתאימה לכל בצק.":"לישה ידנית: אפשרית, אבל דורשת יותר מאמץ בבצק הזה.")+'</div>'+(nfOk()?'<h4>קיפולים</h4><div class="seg"><span class="'+(!S.nofold?'on':'')+'" onclick="setNf(false)">רגיל</span><span class="'+(S.nofold?'on':'')+'" onclick="setNf(true)">בלי קיפולים</span></div><div class="ex">'+(S.nofold?'<b>יתרון:</b> לא צריך להיות ליד הבצק בזמן ההתפחה. <b>חסרון:</b> חובה ללוש עד חלון גלוטן מלא, ולישה ארוכה מדי מחממת את הבצק.':'<b>יתרון:</b> הבצק מתחזק בהדרגה ובעדינות, ואפשר להרגיש אותו ולתקן. <b>חסרון:</b> צריך להיות בבית בשעתיים הראשונות של ההתפחה.')+'</div>':'')+(coldOpt()&&S.mode!="pre"?(function(){var sh=NFT.concat(["pan"]).indexOf(S.t)>=0,b=bestCold(),cur=!S.cold?"no":(sh&&S.cw=="shaped")?"shaped":"bulk",tg='<span class="tg">מומלץ</span>',o=function(k,l,r){return'<span class="'+(cur==k?'on':'')+'" onclick="setCold(\''+k+'\')">'+l+(r?tg:'')+'</span>'};return'<h4>התפחה קרה (מקרר)</h4><div class="seg">'+o("no","בלי",!b)+o("bulk",sh?"לפני העיצוב":"כן",b)+(sh?o("shaped","אחרי העיצוב",false):'')+'</div><div class="ex">'+(cur=="no"?'<b>יתרון:</b> מתכון של יום אחד, בלי לתכנן מראש. <b>חסרון:</b> טעם פחות עמוק ולוח זמנים צפוף.':cur=="shaped"?'<b>יתרון:</b> ביום האפייה אופים ישר מהמקרר, והקרום מבריק ופריך. <b>חסרון:</b> מעצבים כבר ביום הראשון, וצריך מקום במקרר לסל או לתבנית.':sh?'<b>יתרון:</b> טעם עמוק, ובצק קר קל לעיצוב למחרת. <b>חסרון:</b> אחרי העיצוב צריך עוד 1–2 שעות התפחה לפני האפייה.':'<b>יתרון:</b> טעם עמוק ולוח זמנים גמיש. <b>חסרון:</b> צריך לתכנן יום מראש.')+'</div>'})():'')+'<h4>טמפרטורת המטבח</h4><div class="seg"><span class="'+(S.kt=="cool"?'on':'')+'" onclick="setKt(\'cool\')">קריר ~20°</span><span class="'+(!S.kt||S.kt=="norm"?'on':'')+'" onclick="setKt(\'norm\')">נוח ~24°</span><span class="'+(S.kt=="warm"?'on':'')+'" onclick="setKt(\'warm\')">חם ~28°</span></div><div class="ex">הזמנים הם הערכה: הקצב תלוי גם בחוזק המחמצת, בכמות השמרים ובקמח. סימני הבצק חשובים יותר מהשעון.</div><h4>אופן האפייה</h4>'+selH(bmo,S.bm,"","onBm",t.meth[0])+exl1(bmo,S.bm)+'<h4>תוכנית בתנור</h4>'+selH(OV,S.oven,"","onOv","reg")+exl1(OV,S.oven)});
+ P.push({k:"qty",t:"כמות",ok:true,h:'<h4>מספר '+t.u+'</h4><div class="stp"><button onclick="setN(-1)" aria-label="פחות">−</button><b id="nv">'+S.n+'</b><button onclick="setN(1)" aria-label="יותר">+</button></div><h4>'+(t.fb?'קמח לכל '+(S.t=="pan"||S.t=="loaf"?'כיכר':'יחידה'):'משקל כל יחידה')+'</h4><label class="inp"><input type="number" inputmode="numeric" id="uw" value="'+(t.fb?S.fb:S.uw)+'" min="'+(t.fb?200:t.wr[0])+'" max="'+(t.fb?1000:t.wr[1])+'" onchange="setU(this.value)"><i>גרם</i></label>'+(t.fb?'<div class="ex">לא כולל את הקמח שבמחמצת או בבצק המקדים.</div>':'')+'<div class="res"><span>משקל בצק כולל</span><b id="totw"></b></div>'});
+ P.push({k:"rec",t:"המתכון",ok:true,h:''});
+ return P}
+var TGR=[["לחמים",["loaf","pumpernickel","baguette","ciabatta"]],["לחמניות ולחמי תבנית",["rolls","pan","kaiser","bagel","jbagel","pretzel"]],["לחמים שטוחים",["pita","laffa","naan","faranah","fougasse"]],["בצקים עשירים",["challah","brioche"]],["פיצה ופוקאצ׳ה",["pizza","focaccia"]]];
+var DF=[["קל","קל"],["בינוני","בינוני"],["מתקדם","מתקדם"]];
+var SHD={baguette:[2,"עיצוב באגט"],challah:[1.5,"קליעת צמה"],pretzel:[2,"עיצוב בייגלה"],kaiser:[1.5,"קיפול קייזר"],jbagel:[1,"עיצוב טבעת מוארכת"],bagel:[1.5,"עיצוב ובישול בייגל"],brioche:[2,"בצק עשיר מאוד בחמאה"],ciabatta:[1,"בצק רטוב ועדין"],fougasse:[1,"עיצוב פוגאס"],pizza:[1.5,"מתיחת בצק פיצה"],pita:[1,"קבלת כיס בפיתה"],loaf:[.5,""],multigrain:[.5,""],rye50:[1,"בצק שיפון דביק"],pumpernickel:[1,"אפייה ארוכה מאוד"],faranah:[.5,""],naan:[.5,""],laffa:[.5,""],rolls:[.5,""],focaccia:[0,""],pan:[0,""]};
+function diff(){var sc=0,why=[],t=TT(),sd=SHD[S.t]||[0,""];
+ if(t.egg<10&&t.fat<25){if(S.h>=80){sc+=2;why.push("הידרציה גבוהה מאוד")}else if(S.h>=75){sc+=1;why.push("הידרציה גבוהה")}}
+ if(S.lev=="starter"||S.lev=="levain"){sc+=1.5;why.push("עבודה עם מחמצת")}else if(S.lev=="pf")sc+=.5;
+ sc+=sd[0];if(sd[0]>=1&&sd[1])why.push(sd[1]);
+ if(ws(["rye","ryec"])>=.5&&S.t!="pumpernickel"&&S.t!="rye50"){sc+=1;why.push("הרבה שיפון")}
+ if(ws(SPELT)>=.5){sc+=.5;why.push("גלוטן עדין של כוסמין")}
+ if(S.m=="hand"&&S.t=="brioche"){sc+=1.5;why.push("לישה ידנית של בריוש")}else if(S.m=="hand"&&(t.sugar>=3||t.fat>=3)&&S.t!="pan"){sc+=.5}
+ var lv=sc<=1.5?0:sc<=3?1:2;return[lv,why]}
+var PDC={};
+function presetDiff(tp,i){var key=tp+i;if(key in PDC)return PDC[key];var bk=JSON.stringify(S),p=PRE[tp][i][1];S.t=tp;S.po=p.po||{};S.fl=preBlend(p);S.lev=lvMap(p.lev||"yeast");S.h=("h" in p)?p.h:recH();S.m=recM()[0];var d=diff()[0];S=JSON.parse(bk);PDC[key]=d;return d}
+function hrs(x){if(!x)return 0;var n=(x.match(/[\d.]+/g)||[]).map(Number);if(!n.length)return 0;var v=n.length>1?(n[0]+n[1])/2:n[0];return x.indexOf("שעות")>=0||x.indexOf("שעה")>=0?v:v/60}
+var LT={};
+function ttime(){var r=calc();steps(r);var t=TT(),p=0,w=25;
+ if(S.lev=="levain")p=5;else if(S.lev=="pf")p=S.pf=="poolish"?11:S.pf=="biga"?14:hrs(PF[S.pf].hrs);
+ var a=S.auto?.6:0,mix=S.m=="hand"?.35:.25,bulk=hrs(LT.bulk),cold=S.cold?hrs(LT.cold+" שעות"):0,pr=hrs(LT.pr),b=t.bk||{},bake=S.t=="pumpernickel"?15:S.bm=="pot"?.75:((b.m1||0)+(b.m2||0))/60+(S.bm=="stone"?.5:.25);
+ if(S.lev=="pf"||S.lev=="levain")w+=5;if(S.m=="hand"&&(t.sugar>=3||t.fat>=3))w+=15;if(LT.fold)w+=10;w+=["challah","pretzel","kaiser","baguette","bagel","jbagel"].indexOf(S.t)>=0?15:8;if(S.t=="bagel"||S.t=="pretzel"||S.t=="brioche")w+=10;if(adKeys().length)w+=5;
+ if(t.tz){p=Math.max(p,1);w+=10}var tot=p+a+mix+bulk+cold+.25+pr+bake;return[tot,Math.round(w/5)*5]}
+function fmtT(x){if(x<1)return Math.round(x*60/5)*5+" דקות";if(x<3)return(Math.round(x*2)/2+"").replace(".5","½")+" שעות";return Math.round(x)+" שעות"}
+function seen(k){S.seen=S.seen||{};return!!S.seen[k]||(S.mode=="pre"&&S.pre>=0&&["flour","lev","hyd"].indexOf(k)>=0)}
+var TICN={
+loaf:'<path d="M3 15c0-4.2 4-7.5 9-7.5s9 3.3 9 7.5c0 1.4-1 2.5-2.5 2.5h-13C4 17.5 3 16.4 3 15z"/><path d="M8.3 9.4c.9 1.4 1 3.1.4 4.6M12 8.5c.9 1.4 1 3.1.4 4.6M15.7 9.4c.9 1.4 1 3.1.4 4.6"/>',
+multigrain:'<ellipse cx="12" cy="12.5" rx="9.5" ry="5.5"/><path d="M7 10.5l.8-.6M10 9.2l.9-.3M13.5 9.2l.9.2M16.5 10.3l.8.5M8.5 12.6l.9-.2M12 11.8l.9.1M15 12.4l.8.3M10.5 14.6l.9-.1M13.8 14.6l.8.1"/>',
+rye50:'<ellipse cx="12" cy="12" rx="9" ry="5.5"/><path d="M7 9.5l2 5M11 8l2 8M15 9l2 5"/>',
+pumpernickel:'<rect x="4" y="7" width="16" height="10" rx="1"/><path d="M4 10h16"/>',
+baguette:'<path d="M3.5 19.5c-.8-.8-.3-2.4 1-3.7L15.8 4.5c1.3-1.3 2.9-1.8 3.7-1 .8.8.3 2.4-1 3.7L7.2 18.5c-1.3 1.3-2.9 1.8-3.7 1z"/><path d="M7.5 14.5c.4 1 1.2 1.6 2 1.8M10.5 11.5c.4 1 1.2 1.6 2 1.8M13.5 8.5c.4 1 1.2 1.6 2 1.8"/>',
+ciabatta:'<path d="M3 15c0-3 1-6 3-6h12c2 0 3 3 3 6v1H3z"/><circle cx="8" cy="13" r="1"/><circle cx="13" cy="12" r="1.3"/><circle cx="17" cy="14" r=".8"/>',
+rolls:'<circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="9.5" r=".45"/><circle cx="13" cy="8.5" r=".45"/><circle cx="15.5" cy="11.5" r=".45"/><circle cx="11" cy="13" r=".45"/><circle cx="14" cy="15" r=".45"/><circle cx="9" cy="15" r=".45"/>',
+pan:'<path d="M5 11c0-3 3-5 7-5s7 2 7 5"/><path d="M4 11h16l-1.5 8h-13z"/>',
+kaiser:'<circle cx="12" cy="12" r="8.5"/><path d="M12.0 3.5Q16.2 10.5 12 12M20.1 9.4Q14.8 15.5 12 12M17.0 18.9Q9.5 15.7 12 12M7.0 18.9Q7.7 10.8 12 12M3.9 9.4Q11.8 7.5 12 12"/>',
+bagel:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/>',
+jbagel:'<rect x="2" y="7.5" width="20" height="9" rx="4.5"/><rect x="6" y="11" width="12" height="2" rx="1"/><circle cx="5" cy="9.5" r=".35"/><circle cx="10" cy="9" r=".35"/><circle cx="15" cy="9.3" r=".35"/><circle cx="19" cy="10.5" r=".35"/><circle cx="8" cy="15" r=".35"/><circle cx="14" cy="15.2" r=".35"/>',
+pretzel:'<path d="M12 19c-5 0-8-3-8-7s3-6 5-6 3 2 3 4l-5 7M12 19c5 0 8-3 8-7s-3-6-5-6-3 2-3 4l5 7"/>',
+pita:'<ellipse cx="12" cy="12" rx="7" ry="4.5"/>',
+laffa:'<ellipse cx="12" cy="12" rx="10" ry="6.5"/>',
+naan:'<path d="M5 16c0-5 5-10.5 13-12-.5 7.5-5.5 14-11 14-1.3 0-2-.8-2-2z"/><circle cx="10" cy="13" r=".7"/><circle cx="13" cy="9.5" r=".7"/><circle cx="12.5" cy="14" r=".7"/>',
+faranah:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="9.5" cy="10" r=".5"/><circle cx="14" cy="9.8" r=".5"/><circle cx="12" cy="13.5" r=".5"/><circle cx="15" cy="14" r=".5"/><circle cx="9" cy="14.2" r=".5"/>',
+fougasse:'<path d="M12 3c5 4 7 8 7 12a7 6 0 0 1-14 0c0-4 2-8 7-12z"/><path d="M12 8v9M9 11l1.5 2M15 11l-1.5 2M9 15l1.5 1.5M15 15l-1.5 1.5"/>',
+challah:'<g transform="rotate(-35 12 12)"><rect x="2.5" y="7.5" width="19" height="9" rx="4.5"/><path d="M7.3 7.6c-1 1.4-1 3 0 4.4M7.3 12c1 1.4 1 3 0 4.4M12 7.6c-1 1.4-1 3 0 4.4M12 12c1 1.4 1 3 0 4.4M16.7 7.6c-1 1.4-1 3 0 4.4M16.7 12c1 1.4 1 3 0 4.4M3.2 12h2.6M8.9 12h1.6M13.6 12h1.6M18.3 12h2.6"/></g>',
+brioche:'<path d="M4 11.5a2.7 2.7 0 0 1 5.3-.8 2.7 2.7 0 0 1 5.4 0 2.7 2.7 0 0 1 5.3.8V19H4z"/><path d="M9.3 10.7V13M14.7 10.7V13M5.6 10.8c.4-.5 1-.7 1.5-.6M11 9.8c.4-.4 1-.5 1.5-.4M16.4 10.2c.4-.4 1-.5 1.5-.3"/>',
+pizza:'<path d="M12 21L3 6c6-3 12-3 18 0z"/><path d="M4.5 8.5c5-2 10-2 15 0"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="12" r="1"/><circle cx="12" cy="15.5" r="1"/>',
+focaccia:'<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="7.5" cy="10.5" r=".6"/><circle cx="12" cy="10.5" r=".6"/><circle cx="16.5" cy="10.5" r=".6"/><circle cx="9.5" cy="13.8" r=".6"/><circle cx="14.5" cy="13.8" r=".6"/>'};
+var ICN={type:'<path d="M4 11a4 4 0 0 1 3-6h10a4 4 0 0 1 3 6v8H4z"/>',pre:'<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5M12 6c2-1.5 5-2 8-1.5V19c-3-.5-6 0-8 1.5M12 6v14.5"/>',mode:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',flour:'<path d="M12 21V8M12 8c-3-1-4-3-4-5 2 0 4 1 4 5zm0 0c3-1 4-3 4-5-2 0-4 1-4 5zm0 5c-3-1-4-3-4-5 2 0 4 1 4 5zm0 0c3-1 4-3 4-5-2 0-4 1-4 5z"/>',lev:'<path d="M7 3h10v3H7zM6 6h12v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/>',hyd:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',extra:'<circle cx="8" cy="9" r="2.5"/><circle cx="16" cy="9" r="2.5"/><circle cx="12" cy="16" r="2.5"/>',bake:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-3 0-5 1-8z"/>',qty:'<path d="M12 4v16M5 20h14M5 8h14M7 8l-3 6h6zM17 8l-3 6h6z"/>',rec:'<path d="M5 20v-5M12 20V10M19 20V5"/>'};
+var SNOW='<svg class="sn" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg>';
+function RB(l){var c=function(i){return i<=l?'':' class="off"'};return'<path d="M5 20v-5"'+c(1)+'/><path d="M12 20V10"'+c(2)+'/><path d="M19 20V5"'+c(3)+'/>'}
+function chipsSum(){var c=[],t=T[S.t];function ch(k,x){x=x.replace(/^\S+\s/,"").replace(" · ❄️ קר"," · "+SNOW+"קר");if(k=="type"||k=="pre"||k=="mode"||seen(k))c.push('<span class="sc" onclick="goK(\''+k+'\')"><svg viewBox="0 0 24 24">'+(k=="type"&&TICN[S.t]?TICN[S.t]:k=="rec"?RB(diff()[0]+1):ICN[k])+'</svg>'+x+'</span>')}
+ if(S.tSel)ch("type","🍞 "+t.n);
+ if(S.mode=="pre"&&S.pre>=0)ch("pre","📖 "+PRE[S.t][S.pre][0]);else if(S.mode=="custom")ch("mode","🛠️ הרכבה עצמית");
+ if(S.fSel&&(S.mode=="custom"||S.pre>=0))ch("flour","🌾 "+fkeys().sort(function(x,y){return S.fl[y]-S.fl[x]}).map(function(k){return(fkeys().length>1?S.fl[k]+"% ":"")+F[k].n.replace(/\s*\(.*\)/,"")}).join(" + "));
+ if(S.levSel&&S.fSel){ch("lev","🫙 "+(S.lev=="pf"?PF[S.pf].n:L[S.lev=="levain"?"starter":S.lev].n)+(S.auto?" · אוטוליזה":"")+(S.cold?" · ❄️ קר":""));ch("hyd","💧 "+S.h+"%")}
+ if((t.ad||t.oilOpt||t.honeyOpt)&&(adKeys().length||S.oilOn&&T[S.t].oilOpt||S.honeyOn&&T[S.t].honeyOpt))ch("extra","🌻 "+[adKeys().length?adKeys().length+" תוספות":"",S.oilOn&&T[S.t].oilOpt?"שמן זית":"",S.honeyOn&&T[S.t].honeyOpt?"דבש":""].filter(function(x){return x}).join(", "));
+ if(S.levSel&&S.fSel&&(S.mode=="custom"||S.pre>=0)){ch("bake","🔥 "+(S.m=="hand"?"ידני":"מיקסר")+" · "+BM[S.bm].n.replace(/\s*\(.*\)/,""));ch("qty","⚖️ "+uN(S.n));var d=diff();ch("rec","רמה: "+DF[d[0]][0])}
+ return c.length?'<div class="sum">'+c.join('')+'</div>':''}
+function vis(P){return P.filter(function(x){return!x.skip||x.k==S.pg})}
+function curP(P){var i=-1;P.forEach(function(x,j){if(x.k==S.pg)i=j});if(i<0){i=0;for(var j=0;j<P.length;j++){i=j;if(!P[j].ok)break}S.pg=P[i].k}return i}
+function go(d){var P=pagesL(),V=vis(P),i=V.map(function(x){return x.k}).indexOf(S.pg);if(i<0)i=0;if(d>0&&!V[i].ok)return;var n=V[i+d];if(!n&&d>0){P=pagesL();V=vis(P);n=V[i+d]}if(n){S.favMsg=0;S.pg=n.k;S.seen=S.seen||{};S.seen[n.k]=1;draw();window.scrollTo(0,0)}}
+function goK(k){S.favMsg=0;S.pg=k;S.seen=S.seen||{};S.seen[k]=1;draw();window.scrollTo(0,0)}
+function bidi(h){return h.replace(/ \(([A-Z][A-Za-z .\/-]*[A-Za-z])\)/g,' <span style="white-space:nowrap">(\u2066$1\u2069)</span>').replace(/(\d+(?:[.,]\d+)?%?)–(\d+(?:[.,]\d+)?(?:%|°C)?)/g,'<span style="white-space:nowrap">\u2066$1–$2\u2069</span>')}
+function save(){try{localStorage.setItem("bkg_state",JSON.stringify(S))}catch(e){}}
+function favs(){try{return JSON.parse(localStorage.getItem("bkg_favs")||"[]")}catch(e){return[]}}
+function setFavs(a){try{localStorage.setItem("bkg_favs",JSON.stringify(a))}catch(e){}}
+function addFav(){var a=favs(),nm=(S.mode=="pre"&&S.pre>=0?PRE[S.t][S.pre][0]:title());var st=JSON.parse(JSON.stringify(S));st.pg="rec";st.view="";a.unshift({n:nm,d:new Date().toLocaleDateString("he-IL"),s:st});setFavs(a.slice(0,30));S.favMsg=1;draw()}
+function openFavs(){S.view="fav";S.delI=-1;draw();window.scrollTo(0,0)}
+function closeFavs(){S.view="";draw()}
+function loadFav(i){var f=favs()[i];if(!f)return;var b=JSON.parse(S0);S=Object.assign(b,f.s);S.view="";fixPre(f.n);draw();window.scrollTo(0,0)}
+function delFav(i){if(S.delI!==i){S.delI=i;draw();return}var a=favs();a.splice(i,1);setFavs(a);S.delI=-1;draw()}
+function favView(){var a=favs().filter(function(f){return f&&f.s&&T[f.s.t]}),h='<div class="sec"><h2>מועדפים</h2>';if(!a.length)h+='<div class="ex">עוד אין מתכונים שמורים. במסך המתכון לוחצים "שמירה למועדפים".</div>';h+=a.map(function(f,i){return'<div class="pc fvc" onclick="loadFav('+i+')"><svg class="fvi" viewBox="0 0 24 24">'+(TICN[f.s.t]||ICN.type)+'</svg><div style="flex:1;min-width:0"><div class="pt"><span class="pn">'+f.n+'</span><button class="lnk mutl" onclick="event.stopPropagation();delFav('+i+')">'+(S.delI===i?"למחוק?":'<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;vertical-align:middle"><path d="M7 7l10 10M17 7L7 17"/></svg>')+'</button></div><div class="pd">'+T[f.s.t].n+' · '+f.d+'</div></div></div>'}).join('');return h+'</div><div class="nav"><button class="btn s" onclick="closeFavs()">→ חזרה</button><span></span></div>'}
+function draw(){norm();save();if(S.view=="fav"){document.getElementById("form").innerHTML=bidi(favView());document.getElementById("out").style.display="none";var sr0=document.getElementById("srcs");if(sr0)sr0.style.display="none";return}var P=pagesL(),ci=curP(P),pg=P[ci],V=vis(P),vi=V.map(function(x){return x.k}).indexOf(pg.k),last=P[P.length-1].k=="rec",tot=last?V.length:Math.max(V.length,vi+2),h='';
+ h+='<div class="prog"><i style="width:'+Math.round((vi+1)/tot*100)+'%"></i></div><div class="mut sm" style="margin:4px 2px 6px">שלב '+(vi+1)+(last||S.mode?' מתוך '+tot:'')+'</div>';
+ h+='<div id="sumw">'+chipsSum()+'</div>';
+ if(pg.k=="rec"){var d=diff(),tt=ttime();h+='<div class="sec"><div class="stat"><div><b>'+DF[d[0]][0]+'</b>דרגת קושי</div><div><b>'+fmtT(tt[0])+'</b>זמן כולל</div><div><b>'+tt[1]+' דק׳</b>עבודה בפועל</div></div>'+(d[0]>0&&d[1].length?'<div class="ex">'+DF[d[0]][1]+': '+d[1].join(", ")+'.</div>':'')+(S.t=="pumpernickel"?'<div class="ex">לא כולל מנוחה של 24–48 שעות לפני החיתוך.</div>':S.t=="loaf"&&ws(["rye","ryec"])>=.5?'<div class="ex">לא כולל מנוחה של 6–12 שעות לפני החיתוך.</div>':'')+(tt[0]>=20?'<div class="ex">מתפרס על '+(tt[0]>=40?'שלושה ימים':'יומיים')+' בערך, ורוב הזמן הוא המתנה.</div>':'')+'<div class="row" style="margin-top:10px;justify-content:space-between"><span class="mut sm">לחיצה על כרטיסייה מחזירה לשלב.</span><button class="lnk" onclick="addFav()">'+(S.favMsg?'✓ נשמר':'☆ שמירה למועדפים')+'</button></div></div>'}
+ else h+='<div class="sec"><h2>'+pg.t+'</h2>'+pg.h+'</div>';
+ h+='<div class="nav">'+(vi>0?'<button class="btn s" onclick="go(-1)">→ חזור</button>':'<span></span>')+(pg.k!="rec"?'<button class="btn"'+(pg.ok?'':' disabled')+' onclick="go(1)">'+(V[vi+1]&&V[vi+1].k=="rec"?'למתכון':'המשך')+' ←</button>':'<button class="btn s" onclick="resetAll()">↻ מתכון חדש</button>')+'</div>';
+ document.getElementById("form").innerHTML=bidi(h);var o=document.getElementById("out");o.style.display=pg.k=="rec"?"":"none";var sr=document.getElementById("srcs");if(sr)sr.style.display=pg.k=="rec"?"":"none";out()}
+function setH(v,rd){S.h=+v;S.hman=!rd;if(rd)draw();else{var e=document.getElementById("hv");if(e)e.textContent=S.h+"%";var d=document.getElementById("hd");if(d)d.innerHTML=hydDesc();out()}}
+function setA(v){S.adp=+v;document.getElementById("av").textContent=S.adp+"%";out()}
+function setN(d){S.n=clamp(S.n+d,1,40);document.getElementById("nv").textContent=S.n;out()}
+function setU(v){var t=T[S.t];if(t.fb){S.fb=clamp(+v||500,200,1000);document.getElementById("uw").value=S.fb}else{S.uw=clamp(+v||t.w,t.wr[0],t.wr[1]);document.getElementById("uw").value=S.uw}out()}
+function rg(v){if(v>=50)return Math.round(v/5)*5;if(v>=10)return Math.round(v);if(v>=2)return Math.round(v*2)/2;return Math.round(v*10)/10}
+function g(v){return rg(v)}
+function g1(v){return rg(v)}
+function gg(v){return rg(v)}
+function gp(v){return String(Math.round(v*10)/10)}
+function fn(f){return /^(קמח|סולת)/.test(f.n)?f.n:"קמח "+f.n}
+function honOn(){return(S.honeyOn&&T[S.t].honeyOpt)||!!(S.po&&S.po.hn)}
+function calc(){var r=calcF(0),t=T[S.t];if(!t.fb&&r.real>0){var W=S.n*S.uw;if(Math.abs(r.real-W)>.5)r=calcF(r.FL*W/r.real)}r.W=r.real;return r}
+function calcF(FLx){var k0=dom(),t=TT(),W=S.n*S.uw,hy=S.h,yb=0,ak=adKeys(),shr=ak.filter(function(k){return!AD[k].pct}),fxp=0,per=shr.length?S.adp/shr.length:0,soakPct=0;
+ ak.forEach(function(k){if(AD[k].pct)fxp+=AD[k].pct;else soakPct+=per*AD[k].soak});
+ if(S.lev=="yeast")yb=t.y*(S.cold?.5:1);else if(S.lev=="pf")yb=t.y*(S.cold?.5:1)*.6;
+ var pfk=S.lev=="pf"?PF[S.pf]:null,pfSalt=0,hon=honOn(),mk=t.milk?.87:1;
+ var tot=100+hy+t.salt+t.sugar+t.fat+t.egg+yb+(shr.length?S.adp:0)+fxp+soakPct;
+ var pff=S.lev=="starter"?.1:S.lev=="levain"?(t.lvs||.2):S.lev=="pf"?PF[S.pf].share/100:0,FL=FLx||(t.fb?(S.n*S.fb/(1-pff)):W/(tot/100)),WA=FL*hy/100,SA=FL*t.salt/100,SU=FL*t.sugar/100,FA=FL*t.fat/100,EG=FL*t.egg/100,YE=FL*yb/100;
+ var liqW=(hon?SU*.17:0)+EG*.75+(S.t=="brioche"?FA*.16:0),tzF=t.tz?FL*t.tz/100:0,tzL=tzF*5,avail=WA-liqW-tzL*mk;
+ var r={pf:[],FL:FL,WA:WA,SA:SA,YE:YE,SU:SU,FA:FA,EG:EG,hy:hy,ad:[],soakW:0,tz:tzF?[tzF,tzL]:null,milk:!!t.milk};
+ ak.forEach(function(k){var gm=FL*(AD[k].pct||per)/100;r.ad.push([k,gm,gm*AD[k].soak]);r.soakW+=gm*AD[k].soak});
+ var preF=0,preW=0,preY=0,seed=0,pfIng=[],cap=Math.max(0,avail*.85);
+ var ryeK=function(share){return S.fl.rye&&sh("rye")>=.3&&sh("rye")>=share-.001?"rye":k0};
+ if(S.lev=="starter"){seed=.2*FL;preF=seed/2;preW=seed/2}
+ if(S.lev=="levain"){var pt=(t.lvs||.2)*FL;if(pt>cap)pt=cap;k0=ryeK(pt/FL);seed=.4*pt;var ff=pt-seed/2;pfIng=[["מחמצת בוגרת",seed],[fn(F[k0]),ff],["מים",ff]];preF=pt;preW=pt}
+ if(S.lev=="pf"){var p=pfk,pF=FL*p.share/100,hh=p.hyd||hy;if(S.pf!="old"&&pF*hh/100>cap)pF=cap/(hh/100);k0=ryeK(pF/FL);var pW=pF*hh/100,py=pF*p.y/100;
+  if(S.pf=="old"){pfSalt=pF*.02;pfIng=[[fn(F[k0]),pF],["מים",pW],["מלח",pfSalt],["שמרים יבשים",py]]}else pfIng=[[fn(F[k0]),pF],["מים",pW],["שמרים יבשים",py]];
+  preF=pF;preW=pW;preY=py}
+ r.pf=pfIng;r.k0=k0;
+ var seedF=S.lev=="starter"||S.lev=="levain"?seed/2:0,ks=fkeys().sort(function(x,y){return(y==k0)-(x==k0)||S.fl[y]-S.fl[x]}),amt={};
+ ks.forEach(function(k){amt[k]=FL*sh(k)-seedF*sh(k)});
+ var need=(S.lev=="levain"?preF-seed/2:S.lev=="pf"?preF:0)+tzF;if(need>0)ks.forEach(function(k){var tk=Math.min(need,amt[k]);amt[k]-=tk;need-=tk});
+ r.flours=[];ks.forEach(function(k){if(amt[k]>.5)r.flours.push([fn(F[k]),amt[k]])});
+ r.mw=Math.max(0,WA-preW-liqW-tzL*mk);r.my=Math.max(0,YE-preY);r.seed=seed;r.pfSalt=pfSalt;
+ var real=0;r.flours.forEach(function(x){real+=x[1]});pfIng.forEach(function(x){real+=x[1]});real+=r.mw/mk+(S.lev=="starter"?seed:0)+(SA-pfSalt)+r.my+SU+FA+EG+tzF+tzL;r.ad.forEach(function(x){real+=x[1]+x[2]});
+ r.real=real;r.W=real;return r}
+function ing(r){var o={pre:[],main:[],add:[],top:[],tz:[]};
+ r.pf.forEach(function(x){o.pre.push(/שמרים/.test(x[0])&&x[1]<.1?"קורט שמרים":(x[1]<10?g1(x[1]):g(x[1]))+" גרם "+x[0])});
+ r.flours.forEach(function(x){o.main.push(g(x[1])+" גרם "+x[0])});
+ o.main.push(g(Math.max(0,r.mw)/(r.milk?.87:1))+" גרם "+(r.milk?"חלב":S.t=="brioche"?"חלב (או מים)":"מים"));if(r.tz)o.tz=[g(r.tz[0])+" גרם "+fn(F[dom()]),g(r.tz[1])+" גרם "+(r.milk?"חלב":"מים")];
+ if(S.lev=="starter")o.main.push(g(r.seed)+" גרם מחמצת בוגרת");
+ var sm=r.SA-r.pfSalt;if(sm>.5)o.main.push(g1(sm)+" גרם מלח");
+ if(r.my>.05)o.main.push(g1(r.my)+" גרם שמרים יבשים"+(r.my<1?" (קורט)":""));
+ if(r.SU>.5)o.main.push(g(r.SU)+" גרם "+(S.t=="bagel"?"דבש או סירופ לתוך הבצק":"סוכר או דבש"));
+ if(r.FA>.5)o.main.push(g(r.FA)+" גרם שמן"+(S.t=="rolls"||S.t=="pan"?" או חמאה מומסת":["focaccia","ciabatta","fougasse","pizza"].indexOf(S.t)>=0?" זית":""));
+ if(S.t=="brioche")o.main=o.main.map(function(x){return x.replace(/גרם שמן/,"גרם חמאה רכה (בקוביות)")});
+ if(S.t=="naan")o.main=o.main.map(function(x){return x.replace(/גרם שמן/,"גרם שמן או גהי")});if(TT().btr)o.main=o.main.map(function(x){return x.replace(/גרם שמן.*$/,"גרם חמאה רכה")});
+ if(S.oilOn&&T[S.t].oilOpt)o.main=o.main.map(function(x){return x.indexOf("גרם שמן")>=0?x.replace(/גרם שמן.*$/,"גרם שמן זית"):x});
+ if(honOn()){o.main=o.main.map(function(x){return/סוכר או דבש|דבש או סירופ/.test(x)?x.replace(/גרם .*$/,"גרם דבש"):x});if(S.lev=="pf"&&S.pf!="old"){var hl=o.main.filter(function(x){return/גרם דבש$/.test(x)});if(hl.length){o.main=o.main.filter(function(x){return!/גרם דבש$/.test(x)});o.pre.push(hl[0])}}}
+ if(r.EG>.5)o.main.push(g(r.EG)+" גרם ביצה ("+(Math.max(1,Math.round(r.EG/55))==1?"ביצה גדולה אחת":"כ-"+Math.round(r.EG/55)+" ביצים גדולות")+")");
+  if(S.t=="jbagel"){o.top.push(Math.round(S.n*15)+" גרם שומשום לציפוי");o.top.push("1 כף סוכר או דבש מומסת ב-100 גרם מים, להברשה")}
+ if(S.t=="pretzel"){o.top.push("30 גרם סודה לשתייה + 1 ליטר מים, לטבילה");o.top.push(Math.max(5,S.n*2)+" גרם מלח גס לפיזור")}
+ if(S.t=="kaiser")o.top.push(Math.max(10,S.n*4)+" גרם שומשום או פרג לפיזור");
+ if(S.t=="challah"||S.t=="brioche"){o.top.push("ביצה אחת טרופה, להברשה");if(S.t=="challah")o.top.push("שומשום או פרג לפיזור (לא חובה)")}
+ if(S.t=="faranah"){o.top.push(Math.max(10,S.n*8)+" גרם שומשום לפיזור");o.top.push("1 כפית זרעי אניס או קצח");o.top.push("חלמון אחד או מעט מים, להברשה")}
+ if(S.t=="loaf"&&S.mgTop)o.top.push(Math.max(30,S.n*30)+" גרם תערובת זרעים לציפוי (חמניה, שומשום, פשתן)");
+ if(S.garlic&&S.t=="naan"){o.add.push(Math.max(2,Math.round(S.n*.7))+" שיני שום כתושות או קצוצות דק");o.add.push(Math.max(15,Math.round(S.n*6/5)*5)+" גרם חמאה מומסת (או גהי) למריחה");o.add.push("כוסברה או פטרוזיליה קצוצה (לא חובה)")}
+ r.ad.forEach(function(x){var a=AD[x[0]];o.add.push(g(x[1])+" גרם "+a.n+(a.toast?" (קלויים)":"")+(x[2]>0?" + "+g(x[2])+" גרם מים רותחים להשרייה":""))});
+ if(S.yt=="fresh"&&(S.lev=="yeast"||S.lev=="pf")){var fx=function(x){var m=x.match(/^([\d.]+) גרם שמרים יבשים/);if(!m)return x;var v=+m[1]*3;return(v<10?Math.round(v*10)/10:Math.round(v))+" גרם שמרים טריים"};o.pre=o.pre.map(fx);o.main=o.main.map(fx)}
+ return o}
+function bakeTxt(){if(S.t=="pumpernickel")return"אפייה ארוכה ונמוכה: מחממים ל-"+(S.oven=="turbo"?"110":"120")+"°C. מכסים את התבנית היטב (מכסה פולמן או נייר כסף הדוק, אפשר גם שקית אפייה) כדי שהקיטור לא יברח. אופים 12–16 שעות (אפשר להתחיל שעה אחת ב-200°C ואז להוריד). מוציאים ומשאירים בתבנית לפחות שעה.";var t=TT(),b=t.bk,tb=S.oven=="turbo",d=tb?-20:0,k=tb?.9:1,m=S.bm,t1=b.t1+d,t2=b.t2?b.t2+d:0,m1=Math.round(b.m1*k),m2=b.m2?Math.round(b.m2*k):0,pre="",x="";
+ var steam=b.st&&m!="tin",nf=tb&&steam?" אם אפשר, מכבים את המאוורר ב-10 הדקות הראשונות כדי שהקיטור לא יתנדף.":"";
+ if(S.t=="bagel")pre="מרתיחים סיר מים עם כף דבש ומבשלים כל בייגל דקה מכל צד. ";
+ if(S.t=="pretzel")pre="מרתיחים ליטר מים עם 30 גרם סודה לשתייה (בזהירות, בסיר שאינו אלומיניום) ומטבילים כל בייגלה 20–30 שניות. מוציאים, מפזרים מלח גס וחותכים חתך עמוק בסכין חדה. ";
+ if(S.t=="challah"||S.t=="brioche")pre="מורחים ביצה טרופה פעמיים, בהפרש של 15 דקות"+(S.t=="challah"?", ואם רוצים מפזרים שומשום או פרג. ":". ");
+ if(m=="pot"){var a=tb?230:250;x="מחממים את התנור יחד עם הסיר והמכסה ל-"+a+"°C במשך 45 דקות. מעבירים את הבצק לסיר בעזרת נייר אפייה, סוגרים ואופים 25 דקות. מסירים את המכסה, מורידים ל-"+(tb?200:220)+"°C ואופים עוד 15–20 דקות עד קרום כהה."+(tb?" בסיר המאוורר כמעט לא משפיע על האפייה.":"")}
+ else if(m=="stone"&&S.t=="pizza"){x="מחממים את התנור לחום המקסימלי שלו (בדרך כלל 250–300°C) יחד עם אבן אפייה או לוח ברזל במדף העליון-אמצעי, במשך שעה. מעבירים את הפיצה על האבן ואופים כ-"+m1+" דקות. בשתי הדקות האחרונות מפעילים גריל עליון כדי לצרוב את השוליים."}
+ else if(m=="stone"){var pt=Math.min(t1+10,tb?280:300);x="מחממים את התנור יחד עם אבן אפייה או לוח ברזל במשך שעה ל-"+pt+"°C"+(steam?", ותבנית ריקה בתחתית":"")+". מעבירים את הבצק על האבן"+(steam?", שופכים מים רותחים לתבנית התחתונה ומיד סוגרים":"")+". "+(S.t=="pizza"||S.t=="pita"||S.t=="laffa"||S.t=="naan"?"אופים כ-":"אופים ")+m1+" דקות ב-"+t1+"°C"+(t2?" ואז "+m2+" דקות ב-"+t2+"°C":"")+"."+nf}
+ else{x="מחממים את התנור ל-"+t1+"°C (מדף אמצעי"+(S.t=="pizza"||S.t=="focaccia"?" או תחתון":"")+")"+(steam?" עם תבנית ריקה בתחתית לקיטור":"")+". "+(steam?"שופכים מים רותחים לתבנית התחתונה ומכניסים את התבנית. ":"מכניסים את התבנית. ")+"אופים "+m1+" דקות ב-"+t1+"°C"+(t2?" ואז "+m2+" דקות ב-"+t2+"°C":"")+"."+nf}
+ var tab={pizza:" בטאבון או תנור עצים (400–450°C): אופים 60–90 שניות על הרצפה החמה ומסובבים כל 20–30 שניות. בטאבון עדיף בצק בלי דבש ושמן, כי הם נשרפים.",pita:" בטאבון: מניחים על הרצפה החמה או מדביקים לדופן, 1–2 דקות עד שהפיתה מתנפחת.",laffa:" בטאבון: מדביקים את הלאפה לדופן החמה בעזרת כרית ואופים 1–2 דקות עד שמופיעים כתמים זהובים.",naan:" בטאבון ביתי: מניחים על אבן הרצפה החמה ואופים 1–2 דקות עד בועות וכתמים כהים."}[S.t]||"";if(S.t=="pizza"&&m!="stone")tab="";
+ return "אפייה: "+pre+x+" מוכן כש"+(t.done.indexOf("°")>0?"הטמפרטורה הפנימית ":"")+t.done+"."+tab}
+function warn(){var w=[],t=T[S.t],r=recH(),rye=sh("rye"),whole=ws(["ww","wspelt"]),spelt=ws(SPELT),g=gluten(),n=adKeys().length,nf=fkeys().length;
+ if(rye>.5&&!t.ryeOk)w.push("שיפון מעל 50%: כמעט אין גלוטן, הלחם יהיה דחוס ולח וחייב מחמצת. מומלץ לשלב קמח חיטה חזק.");
+ else if(rye>.3&&S.lev=="yeast"&&!t.ryeOk)w.push("שיפון מעל 30% בשמרים בלבד: הבצק חלש ודביק ויתקשה להחזיק צורה. מחמצת או לביין מתאימים יותר.");
+ if(["baguette","ciabatta","challah","pizza","brioche","pretzel","fougasse"].indexOf(S.t)>=0&&g<.7)w.push("ל"+t.n+" מומלץ גלוטן חזק, והתערובת שבחרת חלשה יחסית. מומלץ להוסיף קמח חזק.");
+ if(S.t=="bagel"&&g<.85)w.push("בייגל צריך בצק קשה עם גלוטן חזק: מומלץ בעיקר קמח לחם חזק.");
+ if(["loaf","rolls","pan","pita","focaccia"].indexOf(S.t)>=0&&g<.45&&!(S.t=="loaf"&&ws(["rye","ryec"])>=.5))w.push("גלוטן חלש מאוד בתערובת: המאפה יהיה שטוח ודחוס. מומלץ להעלות את הקמח החזק.");
+ if(whole>.5&&["baguette","ciabatta","bagel","pita"].indexOf(S.t)>=0)w.push("הרבה קמח מלא ב"+t.n+": הקרום והפירור כבדים ולא תואמים את אופי המאפה.");
+ if(sh("semo")>.4)w.push("סולת מעל 40%: הבצק פחות אלסטי והפירור יבש וקצר. מומלץ עד כ-30% מהקמח.");
+ if(S.oilOn&&T[S.t].oilOpt){if(T[S.t].oilr===0)w.push("שמן זית ב"+t.n+": בדרך כלל לא מוסיפים שמן ללחם הזה. הוא מרכך את הקרום ופוגע במרקם האופייני.");if(S.oil>5&&(S.lev=="starter"||S.lev=="levain"))w.push("מעל 5% שמן מאט את המחמצת ואת ההתפחה: צפו להתפחה ארוכה יותר.");if(S.oil>6&&["loaf","baguette","ciabatta"].indexOf(S.t)>=0)w.push("הרבה שמן ללחם כפרי מקטין את הקפיצה והקרום יהיה רך.")}
+ if(S.honeyOn&&T[S.t].honeyOpt){if(T[S.t].honeyr===0)w.push("דבש ב"+t.n+": בדרך כלל לא מוסיפים. הוא מכהה את הקרום ומפחית פריכות.");if(S.honey>8&&(S.lev=="starter"||S.lev=="levain"))w.push("מעל 8% דבש מאט את המחמצת: צפו להתפחה ארוכה יותר.");if(S.honey>5&&(["loaf","baguette","ciabatta","fougasse","pizza"].indexOf(S.t)>=0))w.push("הרבה דבש ב"+t.n+": הקרום יכהה מהר וצפוי להיות רך פחות פריך.")}
+ if(S.t=="pumpernickel"){if(sh("rye")+sh("ryec")<.9)w.push("פומפרניקל אותנטי הוא שיפון מלא גס, כמעט בלי חיטה.");if(S.lev=="yeast")w.push("פומפרניקל אותנטי נעשה במחמצת שיפון. שמרים משנים את הטעם.")}
+ if(S.t=="rye50"&&sh("rye")<.3)w.push("לחם שיפון גרמני מכיל לפחות 30% שיפון (עד 50% נקרא Mischbrot, מעל 50% Roggenmischbrot).");
+ if(nf>maxF())w.push("יותר מ-"+maxF()+" סוגי קמח: קשה לשלוט בתוצאה. מומלץ עד "+maxF()+".");
+ var preH=S.mode=="pre"&&S.pre>=0&&PRE[S.t][S.pre]&&PRE[S.t][S.pre][1].h==S.h;
+ if(S.h>r+8&&!preH)w.push("הידרציה גבוהה ב-"+(S.h-r)+"% מהמומלץ: הבצק יהיה דביק מאוד ויישטח. מתאים רק עם גלוטן חזק, קיפולים וניסיון.");
+ if(S.h<r-8&&!preH)w.push("הידרציה נמוכה ב-"+(r-S.h)+"% מהמומלץ: הפירור יהיה יבש וצפוף, במיוחד עם קמח מלא.");
+ if(spelt>.4&&S.m=="mixer"&&["loaf","rolls","baguette","pan"].indexOf(S.t)>=0)w.push("גלוטן כוסמין עדין ונקרע בלישה ארוכה: במיקסר ללוש קצר, במהירות נמוכה, ולהשלים בקיפולים.");
+ if(S.t=="challah"&&(S.lev=="starter"||S.lev=="levain"))w.push("חלה עשירה מאוד (סוכר, שמן וביצים) ומחמצת לבדה מתפיחה בה לאט (8–12 שעות). שקלו שמרים או בצק מקדים.");
+ if(S.bm=="pot"&&S.oven=="turbo")w.push("בסיר סגור המאוורר כמעט לא משפיע: אפשר לבחור תנור רגיל.");
+ if(n>=6)w.push("הרבה סוגי תוספות ("+n+"): הטעם של כל אחד מיטשטש. בדרך כלל 2–4 סוגים נותנים תוצאה ברורה יותר.");
+ if((S.ad.olive||S.ad.herbs||S.ad.rosemary)&&S.ad.raisin)w.push("זיתים או עשבי תיבול יחד עם צימוקים: טעם מלוח ומתוק שבדרך כלל לא משתלבים. מומלץ לבחור כיוון אחד.");
+ if(n&&S.adp>25)w.push("הרבה תוספות ("+S.adp+"% מהקמח): מקשה על הגלוטן והלחם יהיה דחוס. מומלץ עד 20%.");
+ if(n&&(rye>.3||whole>.5)&&S.adp>20)w.push("קמח מלא או שיפון יחד עם הרבה תוספות: מומלץ להעלות קמח חזק או הידרציה בהדרגה.");
+ return w}
+function describe(){var t=T[S.t],pos=(S.h-t.hr[0])/(t.hr[1]-t.hr[0]),ak=adKeys(),p=[],whole=ws(["ww","wspelt"]),semi=ws(["wheat80","spelt80","spelt70"]),spelt=ws(SPELT),rye=sh("rye"),white=sh("strong")+sh("ap")+sh("f00"),g=gluten();
+ var ty={loaf:"כיכר עם קרום פריך",pan:"לחם רך עם קרום דק",rolls:"לחמניות עם קרום דק ופירור רך",challah:"חלה רכה, זהובה ומתקתקה",baguette:"באגט עם קרום דק שמתפצפץ",multigrain:"לחם דגנים עם קרום עבה ופירור לח ואגוזי, מלא בזרעים",rye50:"לחם שיפון-חיטה עם קרום עבה ופירור לח, צפוף וחמצמץ",pumpernickel:"פומפרניקל כהה, צפוף ומתקתק, כמעט בלי קרום",kaiser:"לחמניית קייזר עם קרום פריך דק ופירור רך",jbagel:"בייגלה ירושלמי רך ואוורירי, עם קרום דק ומבריק ושומשום קלוי",ciabatta:"ג׳בטה אוורירית עם קרום דק",focaccia:"פוקאצ׳ה רכה בפנים ופריכה בתחתית",bagel:"בייגל לעיס עם קרום מבריק",pita:"פיתה רכה שמתנפחת",pizza:"בסיס פיצה גמיש עם קצוות מנופחים",naan:"נאן רך עם בועות וכתמים כהים",brioche:"בריוש רך וחמאתי עם קרום זהוב",pretzel:"בייגלה עם קרום חום מבריק ופנים לעיס",fougasse:"פוגאס פריך בצורת עלה עם חורים",laffa:"לאפה גדולה ורכה עם בועות וכתמים זהובים",faranah:"פראנה מרוקאית עגולה, רכה ומתובלת בשומשום"}[S.t];
+ p.push(ty);
+ p.push(pos<.3?"הפירור צפוף יחסית ואחיד, קל לחיתוך":pos<.65?"הפירור בינוני, אחיד ונעים":"הפירור פתוח ואוורירי עם חורים לא אחידים");
+ var fl=[];
+ if(white>=.5)fl.push("בסיס נקי של חיטה לבנה");
+ if(rye>.1)fl.push(rye>.3?"טעם אדמתי וחמצמץ בולט משיפון":"נגיעה אדמתית משיפון");
+ if(spelt>.2)fl.push("טעם אגוזי ומתקתק מכוסמין");
+ if(whole>.2)fl.push("טעם מלא וקרום כהה יותר מקמח מלא");
+ if(semi>.2&&whole<.2)fl.push("טעם עשיר אך קל מקמח מנופה חלקית");
+ if(fl.length)p.push(fl.join(", "));
+ p.push(g>.8?"גלוטן חזק, ולכן מבנה אלסטי וקפיצה גבוהה":g>.55?"גלוטן בינוני: פירור רך ונפח סביר":"גלוטן חלש: פירור קצר, צפוף וקפיצה מתונה");
+ p.push(S.lev=="yeast"?"טעם התפיחה נקי ועדין":(S.lev=="pf"?"טעם עגול ומורכב, והלחם נשאר לח יותר ימים":"חמיצות קלה עד בינונית וקרום עבה ומקורמל"));
+ if(S.cold)p.push("ההתפחה הקרה מעמיקה את הטעם ומוסיפה בועות קטנות לקרום");
+ if(ak.length)p.push("התוספות ("+ak.map(function(k){return AD[k].n}).join(", ")+") מוסיפות קראנץ׳ וטעם אגוזי, והפירור לח יותר");
+ if(S.honeyOn&&T[S.t].honeyOpt)p.push("הדבש מוסיף מתיקות עדינה וארומה, פירור לח וקרום שמכהה מהר");if(S.bm=="pot")p.push("הסיר נותן קרום עבה ומבריק במיוחד");else if(S.bm=="tin"&&["loaf","baguette","rolls"].indexOf(S.t)>=0)p.push("התבנית נותנת קרום רך ומראה אחיד");
+ if(S.oven=="turbo")p.push("בטורבו הקרום יתייבש מהר ויצבע מוקדם יותר, ולכן מתבוננים מקרוב");
+ return p.join(". ")+"."}
+var NFT=["loaf","multigrain","baguette","rolls","kaiser"];
+function nfOk(){return S.m=="mixer"&&NFT.indexOf(S.t)>=0&&ws(["rye","ryec"])<.5}
+function cwOk(){return!!S.cold&&NFT.concat(["pan"]).indexOf(S.t)>=0}
+function shapedCold(){return cwOk()&&S.cw=="shaped"}
+function kts(x){var f=S.kt=="cool"?1.5:S.kt=="warm"?.67:1;if(f==1||!x)return x;return x.replace(/(\d+(?:\.\d+)?)(–(\d+(?:\.\d+)?))?\s*(שעות|שעה|דקות)/,function(m,a,_,b,u){var h=u!="דקות",rr=function(v){v=+v*f;return h?Math.max(.5,Math.round(v*2)/2):Math.max(5,Math.round(v/5)*5)};var A=rr(a),B=b?rr(b):0;if(h&&(B||A)<1)return A*60+(b?"–"+B*60:"")+" דקות";return A+(b?"–"+B:"")+" "+u})}
+function setCold(v){S.coldMan=true;if(v=="no")S.cold=false;else{S.cold=true;S.cw=v}draw()}
+function setKt(v){S.kt=v;draw()}function setNf(v){S.nofold=v;draw()}function setCw(v){S.cw=v;draw()}
+function steps(r){var t=TT(),hand=S.m=="hand",st=[],lev=S.lev,uw=S.uw,n=S.n,hasPre=(lev=="levain"||lev=="pf"),rich=(t.sugar>=3||t.fat>=3),ak=adKeys();
+ if(r.tz)st.push("רביכה (טאנגז׳ונג), אפשר להכין ערב קודם: בסיר קטן מערבבים "+g(r.tz[0])+" גרם קמח עם "+g(r.tz[1])+" גרם "+(r.milk?"חלב":"מים")+" עד שאין גושים. מבשלים על אש בינונית-נמוכה ומערבבים כל הזמן 2–4 דקות, עד שהתערובת מסמיכה לג׳לי ומשאירה פסים בתחתית (כ-65°C). מעבירים לקערה, מכסים בניילון נצמד במגע ומצננים לטמפרטורת החדר (או שומרים במקרר עד יום).");
+ if(lev=="levain"){var lvT=r.pf[0][1]/2+r.pf[1][1],ns=lvT/5.5;st.push("לביין ("+kts("4–6 שעות")+" לפני, בטמפרטורת החדר): מערבבים "+gg(r.pf[0][1])+" גרם מחמצת בוגרת עם "+g(r.pf[1][1])+" גרם קמח ו-"+g(r.pf[2][1])+" גרם מים. מכסים ומשאירים עד שהנפח מוכפל והפנים מבעבע. להכנה בערב ("+kts("10–12 שעות")+"): "+gg(ns)+" גרם מחמצת עם "+g(ns*5)+" גרם קמח ו-"+g(ns*5)+" גרם מים.")}
+ if(lev=="pf"){var p=PF[S.pf];
+  var hp=honOn()&&r.SU>.5;if(S.pf=="poolish")st.push("פוליש ("+kts(p.hrs)+" לפני): "+(hp?"ממיסים את הדבש במים של הפוליש, ":"")+"מערבבים את הקמח, המים והשמרים של הפוליש עד לעיסה חלקה. מכסים ומשאירים בטמפרטורת החדר עד שהוא תפוח, מבעבע ומתחיל לשקוע באמצע.");
+  else if(S.pf=="biga")st.push("ביגה ("+kts(p.hrs)+" לפני): "+(hp?"ממיסים את הדבש במים של הביגה, ":"")+"מערבבים את הקמח, המים והשמרים של הביגה עד לבצק קשה ופירורי (כ-55% הידרציה). מכסים ומשאירים בטמפרטורת החדר עד שהנפח מוכפל.");
+  else st.push("בצק ישן ("+p.hrs+"): מערבבים את הקמח, המים, המלח והשמרים של הבצק הישן ולשים קצרות עד בצק אחיד. משאירים שעה בטמפרטורת החדר ומכניסים למקרר. אפשר להשתמש גם בבצק שנשאר מאפייה קודמת.")}
+ if(ak.length){var tos=ak.filter(function(k){return AD[k].toast}).map(function(k){return AD[k].n+" ("+(k=="sesame"?"2–3":"4–5")+" דקות)"}),sk=ak.filter(function(k){return AD[k].soak>0}).map(function(k){return AD[k].n});
+  st.push("הכנת התוספות: "+(tos.length?"קולים במחבת יבשה על אש בינונית, ומערבבים כל הזמן עד שמזהיב ומריח: "+tos.join(", ")+". מצננים לפני השימוש. ":"")+(sk.length?"משרים את "+sk.join(", ")+" במים רותחים (לפי הכמויות במצרכים), מכסים ומשאירים לפחות 30 דקות (או לילה במקרר). ":"")+"מוסיפים את "+(tos.length||sk.length?"התוספות":ak.map(function(k){return AD[k].n}).join(", "))+" "+(function(){var ry=S.t=="pumpernickel"||ws(["rye","ryec"])>=.5,fd=hand&&!rich&&!ry&&["bagel","pita","pizza","jbagel"].indexOf(S.t)<0&&!(S.nofold&&nfOk());return!hand||rich||S.t=="pizza"||S.t=="jbagel"?"בסוף הלישה":fd?"בסבב הקיפול הראשון":"בסוף הערבוב"})()+(sk.length?". את הזרעים המושרים מוסיפים יחד עם המים שנשארו, בלי לסנן.":".")) }
+ var autoT=(ws(["ww","wspelt","wheat80"])>=.5)?"45–60":"30–40";
+ var isRye=S.t=="pumpernickel"||S.t=="rye50"||ws(["rye","ryec"])>=.5;
+ var hon=honOn()&&r.SU>.5,honPf=hon&&lev=="pf"&&S.pf!="old",sw=r.SU>.5&&!honPf?(hon||S.t=="bagel"?"הדבש":"הסוכר"):"";
+ var liq=S.t=="brioche"||r.milk?"החלב":"המים",tzN=r.tz?"הרביכה המצוננת":"",levN=lev=="starter"?"המחמצת":lev=="levain"?"הלביין":lev=="pf"?(S.pf=="old"?"הבצק הישן":"ה"+PF[S.pf].n):"",yN=r.my>.05?"השמרים":"";
+ var lst=function(a){a=a.filter(function(x){return x});return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" ו"+a[a.length-1]};
+ var fatOk=t.fat&&!skipF()||(S.oilOn&&T[S.t].oilOpt&&S.t!="brioche"),fatN=S.oilOn&&T[S.t].oilOpt?"שמן הזית":S.t=="naan"?"השמן (או הגהי)":t.btr?"החמאה הרכה":"השמן",wet=["ciabatta","focaccia","fougasse"].indexOf(S.t)>=0;
+ if(S.auto)st.push("אוטוליזה: מערבבים את הקמח עם "+liq+" של הבצק"+(sw?" ("+sw+" מומס בהם)":"")+(lev=="starter"?" (בלי המחמצת)":hasPre?" (בלי "+levN+")":"")+" עד שאין קמח יבש. מכסים ומשאירים "+autoT+" דקות.");
+ var start=S.auto?"מוסיפים לבצק שעבר אוטוליזה את "+lst([tzN,levN,yN,t.egg?"הביצים":""]):(hand?"בקערה":"בקערת המיקסר")+" מערבבים את "+lst([liq,tzN,levN,yN,sw,t.egg?"הביצים":""])+(sw?" עד ש"+sw+" נמס":"")+", ומוסיפים את הקמח";
+ if(S.auto&&!levN&&!yN&&!t.egg&&!tzN)start="ממשיכים מהבצק שעבר אוטוליזה";
+ if(hand){
+  if(rich)st.push("לישה: "+start+". לשים ידנית כ-8 דקות. מוסיפים את המלח"+(fatOk?" ובהדרגה את "+fatN:"")+" ולשים עוד 6–8 דקות עד בצק חלק וגמיש.");
+  else if(S.t=="pizza"||S.t=="jbagel")st.push("לישה: "+start+". מערבבים עד שאין קמח יבש, מוסיפים את המלח ולשים על משטח 8–10 דקות עד בצק חלק ואלסטי."+(fatOk?" את "+fatN+" מוסיפים בדקות האחרונות של הלישה.":""));
+  else st.push("ערבוב: "+start+". מערבבים בידיים רטובות עד "+(S.auto?"שהכול נטמע":"שאין קמח יבש")+". מוסיפים את המלח ומערבבים עוד כ-3 דקות עד שהבצק מתלכד."+(fatOk?" מוסיפים את "+fatN+(wet?" ומקפלים אותו פנימה עד שנספג.":" ולשים עד שנספג לגמרי."):""))
+ }else st.push("לישה במיקסר: "+start+". לשים עם וו לישה "+(S.t=="bagel"?"כ-4 דקות":"3–4 דקות")+" במהירות נמוכה. מוסיפים את המלח"+(fatOk?", ובהדרגה את "+fatN:"")+" ולשים "+(isRye?"עוד 2–3 דקות במהירות נמוכה עד בצק אחיד ודביק. בבצק שיפון אין חלון גלוטן, ואין צורך ללוש יותר":S.t=="bagel"?"עוד 6–8 דקות במהירות בינונית עד בצק חלק, קשה וגמיש":S.nofold&&nfOk()?"עוד 8–10 דקות עד חלון גלוטן מלא: הבצק נמתח לקרום דק ושקוף בלי להיקרע. הלישה הארוכה מחליפה את הקיפולים":"עוד 4–6 דקות עד שהבצק נפרד מהדפנות ויוצר קרום גלוטן דק (בדיקת חלון)")+".");
+ if(S.kt=="cool"||S.kt=="warm"){var wi=st.length-1;st.forEach(function(x,i){if(x.indexOf("אוטוליזה:")==0)wi=i});st[wi]+=" משתמשים "+(S.t=="brioche"||r.milk?"בחלב ":"במים ")+(S.kt=="cool"?"פושרים (כ-30°C)":"קרים מהמקרר (כ-15°C)")+" כדי לאזן את חום המטבח."}
+ var bulk=(S.t=="pita"||S.t=="naan"||S.t=="laffa")?(lev=="starter"||lev=="levain"?"3–4 שעות":"45–60 דקות"):lev=="starter"?"4–6 שעות":lev=="levain"?"3–5 שעות":lev=="pf"?"1.5–2 שעות":(S.cold&&!shapedCold())?"1–1.5 שעות":(S.t=="challah"?"1–1.5 שעות":"1.5–2 שעות");
+ bulk=kts(bulk);
+ var fold=hand&&!rich&&!isRye&&S.t!="bagel"&&S.t!="pita"&&S.t!="pizza"&&S.t!="jbagel";
+ if(S.t=="brioche")st.push("החמאה: אחרי שהגלוטן התפתח מוסיפים את החמאה הרכה בקוביות קטנות, אחת אחת, וכל אחת רק אחרי שהקודמת נספגה. "+(hand?"לשים ידנית בטפיחות על השיש (Slap & Fold) כ-15–20 דקות":"לשים במיקסר 10–15 דקות")+" עד בצק חלק ומבריק שמתנתק "+(hand?"מהשיש":"מהקערה")+". הבצק יישאר רך ודביק.");
+ st.push("התפחה ראשונה (בצק בקערה משומנת קלות): "+bulk+" בטמפרטורת החדר"+((lev=="starter"||lev=="levain")&&(!S.kt||S.kt=="norm")?" (כ-24–26°C)":"")+(isRye?", בלי קיפולים (בצק שיפון לא מקפלים)":S.nofold&&nfOk()?", בלי קיפולים ובלי לגעת בבצק":fold?", עם 3–4 סבבי קיפול Stretch & Fold, אחד לכל 30 דקות":(lev=="starter"||lev=="levain")?", עם 2 קיפולים בשעה הראשונה":"")+". הבצק מוכן כשהנפח גדל בכ-50–75% והוא אוורירי.");
+ LT={bulk:bulk,fold:fold,cold:"",pr:""};if(S.cold){var ch=S.t=="pizza"?"24–48":S.t=="bagel"?"12–18":"12–16";LT.cold=ch;if(!shapedCold())st.push("התפחה קרה: מכסים היטב ומכניסים למקרר ל-"+ch+" שעות. מעצבים ישר מהקור כדי להקל על העבודה.")}
+ var dv=function(pl,sg){return n>1?"מחלקים ל-"+n+" "+pl+" של "+uw+" גרם":"הבצק כולו ("+uw+" גרם) הוא "+sg+" אחד"};
+ var many=n>1,per=Math.round(r.W/n/5)*5,tsz=per<=650?"כ-20×10 ס״מ":per<=950?"כ-25×11 ס״מ":per<=1250?"כ-30×11 ס״מ":"כ-30×12 ס״מ, או לחלק לשתי תבניות",div=many?"מחלקים ל-"+n+" חלקים של כ-"+per+" גרם. ":"",ea=many?" כל חלק":"",tin=S.bm=="tin",tinT="משטחים"+ea+" למלבן, מגלגלים לגליל הדוק ומניחים בתבנית כיכר משומנת ("+tsz+"), התפר כלפי מטה.";
+ var sh={loaf:div+(tin?tinT:"מעצבים"+ea+" לכיכר עגולה או אובלית ומניחים בסל התפחה מקומח"+(S.bm=="pot"?" (או על נייר אפייה, להעברה לסיר)":"")+", הצד החלק של הבצק כלפי מטה והתפר כלפי מעלה."),
+  multigrain:div+(tin?"משטחים"+ea+" למלבן ומגלגלים לגליל הדוק. מגלגלים את החלק העליון בתערובת זרעים (חמניה, שומשום, פשתן) ומניחים בתבנית כיכר משומנת ("+tsz+"), התפר כלפי מטה.":"מעצבים"+ea+" לכיכר עגולה או אובלית, מגלגלים את החלק העליון בתערובת זרעים (חמניה, שומשום, פשתן) ומניחים בסל התפחה מקומח, הזרעים כלפי מטה."),
+  rye50:div+(tin?"בידיים רטובות מעצבים"+ea+" לגליל ומניחים בתבנית כיכר משומנת ("+tsz+"). מחליקים את הפנים בעזרת יד רטובה.":"בידיים רטובות מעצבים"+ea+" לכיכר עגולה או אובלית ומניחים בסל מקומח בשיפון.")+" בצק שיפון דביק, ולכן עובדים בלי קמח רב.",
+  pumpernickel:div+"משמנים "+(many?"תבניות":"תבנית")+" פולמן (או תבנית עם מכסה) ומפזרים שיפון גס. מעבירים את הבצק (אין צורך בעיצוב), מחליקים בעזרת יד רטובה ומכסים.",
+  pan:div+"משטחים"+ea+" לריבוע, מגלגלים לגליל הדוק ומניחים בתבנית כיכר משומנת ("+tsz+") עם התפר כלפי מטה.",
+  rolls:dv("כדורים","כדור")+", ומעצבים כדורים מתוחים. מניחים על תבנית עם נייר אפייה במרווחים.",
+  jbagel:dv("חלקים","חלק")+". מגלגלים כל חלק לנקניק באורך 40–50 ס״מ, מחברים את הקצוות לטבעת ומותחים לצורה אובלית מוארכת (כ-25 ס״מ). מברישים במי הסוכר וטובלים בשומשום מכל הצדדים. מניחים על נייר אפייה במרווחים ומותחים שוב קלות.",
+  kaiser:dv("חלקים","חלק")+", מעצבים כדורים ומקפלים כל אחד בצורת כוכב (חמישה קפלים) או חותכים בחותך קייזר. מניחים עם הקפלים כלפי מעלה, מורחים במים ומפזרים שומשום או פרג.",
+  challah:"כל חלה ("+uw+" גרם): מחלקים ל-3–6 גדילים שווים, מגלגלים וקולעים צמה."+(n>1?" חוזרים על כך לכל "+n+" החלות.":"")+" מניחים על תבנית עם נייר אפייה.",
+  brioche:uw>=300?"מחלקים כל כיכר ("+uw+" גרם) ל-3–4 כדורים (כ-"+Math.round(uw/4/10)*10+"–"+Math.round(uw/3/10)*10+" גרם כל אחד), מעצבים כדורים מתוחים ומניחים יחד בתבנית כיכר משומנת, התפר כלפי מטה."+(n>1?" חוזרים על כך ל-"+n+" כיכרות.":""):dv("יחידות","בריוש")+", מעצבים כדורים מתוחים ומניחים בתבנית משומנת.",
+  baguette:dv("חלקים","חלק")+", מקפלים בעדינות לצורת מקל, מגלגלים לאורך כ-35–40 ס״מ ומניחים על בד מקומח או תבנית באגטים.",
+  ciabatta:"מעבירים בעדינות למשטח מקומח בלי לפרק את הבועות, מותחים למלבן. "+(n>1?"חותכים ל-"+n+" חלקים של "+uw+" גרם":"מחלקים לפי הצורך (בצק של "+uw+" גרם)")+" ומניחים על נייר אפייה מקומח בלי לעצב בכוח.",
+  focaccia:div+"משמנים "+(many?"תבנית לכל חלק":"תבנית")+" (כ-30×40 ס״מ) בנדיבות בשמן זית, מעבירים את הבצק ומותחים בעדינות לקצוות (אם הוא מתכווץ, מנחים 15 דקות וממשיכים). מעמיקים גומות באצבעות, מזלפים שמן זית ומפזרים מלח גס ועשבי תיבול.",
+  bagel:dv("חלקים","חלק")+", מגלגלים לנקניק ומחברים את הקצוות לטבעת. מניחים על נייר אפייה.",
+  pretzel:dv("חלקים","חלק")+", מגלגלים לחבלים באורך כ-50 ס״מ (עבים במרכז ודקים בקצוות) ומעצבים צורת בייגלה. מניחים במקרר 15–20 דקות כדי שהקרום יתייבש מעט.",
+  fougasse:dv("חלקים","חלק")+", מותחים לצורת עלה או סולם (עובי כ-1.5 ס״מ), חותכים חריצים ומרחיבים אותם. מורחים שמן זית ומפזרים מלח גס ועשבי תיבול.",
+  pita:dv("כדורים","כדור")+", מנחים 15 דקות ומרדדים לעיגולים בעובי כ-4 מ״מ בלי קמח עודף.",
+  naan:dv("כדורים","כדור")+", מנחים 15 דקות ומרדדים לצורת טיפה בעובי כ-5 מ״מ. מורחים מעט מים בצד אחד."+(S.garlic?" מפזרים על הצד השני מחצית מהשום ולוחצים קלות כדי שייצמד.":""),
+  laffa:dv("כדורים","כדור")+", מנחים 15–20 דקות ומרדדים לעיגול דק (כ-3 מ״מ). מותחים קלות ביד.",
+  faranah:dv("חלקים","חלק")+", מעצבים כדורים מתוחים ומשטחים לעיגול בעובי כ-2.5 ס״מ. מורחים מעט מים או חלמון, מפזרים שומשום וזרעי אניס או קימל שחור, ומנקדים בעדינות במזלג.",
+  pizza:dv("כדורים","כדור")+", ומעצבים כדורים מתוחים. מניחים בקופסאות סגורות או בכלי מכוסה."};
+ var optTop=(S.t=="loaf"&&!S.mgTop&&!isRye)||["rolls","baguette","pan"].indexOf(S.t)>=0;
+ st.push("חלוקה ועיצוב: "+(S.t=="loaf"&&S.mgTop?sh.multigrain:S.t=="loaf"&&isRye?sh.rye50:sh[S.t])+(optTop?" לא חובה: מברישים קלות במים ומפזרים שומשום, פרג או שיבולת שועל.":""));
+ var pr=S.t=="pumpernickel"?"2–3 שעות, עד שהבצק עולה קלות בתבנית":S.t=="kaiser"?"45–60 דקות":S.t=="jbagel"?"30–45 דקות":S.t=="faranah"?"45–60 דקות":S.t=="laffa"?"10–15 דקות":S.t=="pretzel"?"20–30 דקות":S.t=="fougasse"?"30–45 דקות":S.t=="naan"?"10–15 דקות":S.t=="brioche"?(S.cold?"1.5–2.5 שעות":"1.5–2 שעות"):S.t=="pita"?"15–20 דקות":S.t=="bagel"?"20–30 דקות":S.t=="pizza"?(S.cold?"1–2 שעות":"1–1.5 שעות"):S.t=="focaccia"?"1–2 שעות":S.t=="pan"?"60–90 דקות, עד שהבצק עולה כ-2 ס״מ מעל שפת התבנית":(lev=="starter"||lev=="levain")?(S.cold?"1–2 שעות":"2–3 שעות"):S.cold?"60–90 דקות":(S.t=="challah"||S.t=="rolls")?"45–60 דקות":"45–75 דקות";
+ pr=kts(pr);if(shapedCold()){LT.pr="";st.push("התפחה קרה (אחרי העיצוב): מכסים היטב את הבצק המעוצב ומכניסים למקרר ל-12–16 שעות. אופים ישר מהמקרר. אם הבצק לא תפח מספיק, משאירים אותו 30–60 דקות בחוץ לפני האפייה.")}else{LT.pr=pr;var pq=pr.split(", עד ש");if(["pita","laffa","naan"].indexOf(S.t)>=0)st.push("מנוחה אחרי הרידוד: "+pq[0]+", מכוסה במגבת, עד שהבצק תופח מעט.");else st.push("התפחה סופית: "+pq[0]+" בטמפרטורת החדר, מכוסה, עד ש"+(pq[1]||"הבצק עולה בבירור ובלחיצה עדינה חוזר לאט")+".")}
+ st.push(bakeTxt()+(S.garlic&&S.t=="naan"?" מערבבים את שאר השום עם החמאה המומסת ומורחים על הנאן מיד ביציאה מהתנור. מפזרים כוסברה או פטרוזיליה.":""));
+ st.push(S.t=="pumpernickel"?"מנוחה: ממתינים 24–48 שעות לפני חיתוך, כדי שהפירור יתייצב (בלי זה הוא דביק). חותכים דק.":(S.t=="rye50"||(S.t=="loaf"&&isRye))?"מנוחה: מצננים על רשת ומחכים לפחות 6–12 שעות לפני חיתוך. לחמי שיפון משתפרים אחרי מנוחה.":S.t=="pizza"?"הגשה: פורסים ומגישים מיד.":S.t=="pita"?"הגשה: עוטפים מיד במגבת נקייה כדי שהפיתות יישארו רכות, ומגישים חמות.":S.t=="laffa"?"הגשה: עוטפים מיד במגבת נקייה כדי שהלאפות יישארו רכות, ומגישים חמות.":S.t=="naan"?"הגשה: עוטפים במגבת נקייה כדי שיישארו רכים, ומגישים חמים.":"צינון: מצננים על רשת לפחות "+(S.t=="loaf"||S.t=="pan"?"45–60 דקות":"20 דקות")+" לפני חיתוך או אכילה, כדי שהמרקם יתייצב.");
+ return st}
+function title(){var t=T[S.t],l=S.lev=="starter"?"במחמצת":S.lev=="levain"?"בלביין":S.lev=="pf"?"עם "+PF[S.pf].n:"בשמרים";return t.n+" "+l+(S.cold?(S.lev=="pf"?" והתפחה קרה":" עם התפחה קרה"):"")}
+function irow(x){var m=x.match(/^([\d.,]+) גרם (.+)$/),sub="";if(!m)return'<div class="ir"><span>'+x+'</span><span></span></div>';var nm=m[2],p=nm.indexOf(" + ");if(p>0){sub=nm.slice(p+3).replace(/ גרם /," ג׳ ");nm=nm.slice(0,p)}return'<div class="ir"><span>'+nm+(sub?'<small>+ '+sub+'</small>':'')+'</span><span>'+m[1]+' ג׳</span></div>'}
+function dAll(){try{return JSON.parse(localStorage.getItem("bkg_done")||"{}")}catch(e){return{}}}
+function dGet(){return dAll()[window.__dk]||[]}
+function dSet(a){var o=dAll();delete o[window.__dk];if(a.length)o[window.__dk]=a;var k=Object.keys(o);while(k.length>20){delete o[k.shift()]}try{localStorage.setItem("bkg_done",JSON.stringify(o))}catch(e){}}
+function dHash(x){var h=5381;for(var i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)}
+function stList(){var st=window.__st||[],d=dGet(),nx=-1;st.forEach(function(x,i){if(nx<0&&d.indexOf(i)<0)nx=i});return st.map(function(x,i){return srow(x,i,d.indexOf(i)>=0,i==nx&&d.length>0)}).join('')+(d.length?'<button class="lnk mutl" style="margin-top:8px" onclick="dSet([]);stRef()">נקה סימונים</button>':'')}
+function stRef(){var e=document.getElementById("stl");if(e)e.innerHTML=bidi(stList())}
+function tgSt(i){var d=dGet(),j=d.indexOf(i);if(j>=0)d.splice(j,1);else d.push(i);dSet(d);stRef()}
+function srow(x,i,dn,nx){var m=x.match(/^([^:(]{2,30}?)\s*(\(([^)]*)\))?:\s*([\s\S]*)$/),tt=m?m[1]:"",tx=m?(m[3]?m[3]+": ":"")+m[4]:x;return'<div class="st'+(dn?' dn':'')+(nx?' nx':'')+'" onclick="tgSt('+i+')"><span class="n">'+(dn?'✓':(i+1))+'</span><div>'+(tt?'<b>'+tt+'</b>':'')+tx+'</div></div>'}
+function out(){norm();var sw=document.getElementById("sumw");if(sw)sw.innerHTML=chipsSum();if(!(S.tSel&&S.fSel&&S.levSel&&(S.mode=="custom"||(S.mode=="pre"&&S.pre>=0)))){document.getElementById("out").innerHTML="";return}var t=TT(),r=calc(),I=ing(r),st=steps(r),h="";var tw=document.getElementById("totw");if(tw)tw.textContent=(Math.round(r.W/5)*5).toLocaleString("he-IL")+" ג׳";
+ h+='<div class="sec"><h2>'+title()+'</h2><div class="stat"><div><b>'+S.n+'</b>'+(S.n==1&&US[S.t]?US[S.t][0]:t.u)+'</div><div><b>'+g(r.W)+'</b>גרם בצק</div><div><b>'+S.h+'%</b>הידרציה</div><div><b>'+g(r.FL)+'</b>גרם קמח</div></div></div>';
+ h+='<div class="sec"><h2>תיאור צפוי</h2><div style="font-size:15px">'+describe()+'</div></div>';
+ var w=warn();
+ if(w.length)h+=w.map(function(x){return'<div class="wn">'+x+'</div>'}).join('');
+ h+='<div class="sec"><h2>מצרכים</h2>';
+ if(I.tz.length)h+='<div class="grp">רביכה (טאנגז׳ונג) · מכינים מראש</div>'+I.tz.map(irow).join('');
+ if(I.pre.length)h+='<div class="grp">'+(S.lev=="levain"?"לביין":PF[S.pf].n)+' · מכינים מראש</div>'+I.pre.map(irow).join('');
+ h+='<div class="grp">'+(I.pre.length||I.tz.length?'לבצק העיקרי':'מרכיבים')+'</div>'+I.main.map(irow).join('');
+ if(I.add.length)h+='<div class="grp">תוספות</div>'+I.add.map(irow).join('');if(I.top.length)h+='<div class="grp">ציפוי והברשה</div>'+I.top.map(irow).join('');
+ h+='</div>';
+ var FLd=r.FL,pc=function(v){return gp(v/FLd*100)+'%'},rows=[['קמח (סה״כ)','100%'],[t.egg>=10?'הידרציה כוללת (עם ביצים)':r.milk?'נוזלים (הידרציה, לפי המים שבחלב)':'מים (הידרציה)',S.h+'%'],['מלח',gp(t.salt)+'%']];
+ if(t.egg>=10)rows.splice(2,0,['מים/חלב שמוספים',gp(Math.max(0,r.mw)/FLd*100)+'%']);
+ if(t.sugar)rows.push(['סוכר/דבש',gp(t.sugar)+'%']);if(t.fat)rows.push([S.t=='brioche'||t.btr?'חמאה':'שמן',gp(t.fat)+'%']);if(t.egg)rows.push(['ביצים',gp(t.egg)+'%']);
+ if(S.lev=="starter")rows.push(['מחמצת','20%']);var pfF=r.pf.length>1?r.pf[S.lev=='levain'?1:0][1]+(S.lev=='levain'?r.pf[0][1]/2:0):0;if(S.lev=="levain")rows.push(['לביין (קמח מקדים)',gp(pfF/FLd*100)+'%']);if(S.lev=="pf")rows.push(['קמח בבצק המקדים',gp(pfF/FLd*100)+'%']);if(r.tz)rows.push(['קמח ברביכה',gp(r.tz[0]/FLd*100)+'%']);
+ if(S.lev=="yeast"||S.lev=="pf")rows.push([S.yt=="fresh"?'שמרים טריים (סה״כ)':'שמרים (סה״כ)',S.yt=="fresh"?pc(r.YE*3):pc(r.YE)]);
+ if(fkeys().length>1)fkeys().sort(function(x,y){return S.fl[y]-S.fl[x]}).forEach(function(k){rows.push([F[k].n,S.fl[k]+'%'])});if(r.ad.length)rows.push(['תוספות',gp(r.ad.reduce(function(a,x){return a+x[1]},0)/FLd*100)+'%']);
+ h+='<div class="sec"><h2>אחוזי אופה</h2><table>'+rows.map(function(x){return'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join('')+'</table>'+(S.lev=="starter"||S.lev=="levain"?'<div class="mut sm" style="margin-top:6px">מחמצת ולביין מחושבים כ-100% הידרציה, והקמח והמים שבהם נכללים בסך הכול.</div>':'')+(r.soakW>0?'<div class="mut sm" style="margin-top:6px">מי השרייה של התוספות לא נכללים בהידרציה.</div>':'')+'</div>';
+ window.__st=st;window.__dk=dHash(exportText(r,I,st));h+='<div class="sec"><h2>הוראות הכנה</h2><div class="mut sm" style="margin-bottom:4px">לחיצה על שלב מסמנת אותו כבוצע.</div><div id="stl">'+stList()+'</div></div>';
+ h+='<div class="row" style="margin:12px 0"><button class="btn" onclick="share()">שמירה לקובץ (לייבוא באפליקציית המתכונים)</button><button class="btn s" onclick="copyT()">העתקה</button></div><div class="mut sm" id="msg"></div>';
+ document.getElementById("out").innerHTML=bidi(h);window.__txt=exportText(r,I,st)}
+var US={loaf:["כיכר",0],pumpernickel:["כיכר",0],kaiser:["לחמנייה",0],pan:["כיכר",0],rolls:["לחמנייה",0],challah:["חלה",0],brioche:["בריוש",1],baguette:["באגט",1],fougasse:["פוגאס",1],ciabatta:["ג׳בטה",0],focaccia:["תבנית",0],bagel:["בייגל",1],jbagel:["בייגלה",1],pretzel:["בייגלה",1],faranah:["פראנה",0],pizza:["כדור בצק",1],pita:["פיתה",0],laffa:["לאפה",0],naan:["נאן",1]};
+function uN(n){var u=US[S.t];return n==1&&u?u[0]+" "+(u[1]?"אחד":"אחת"):n+" "+T[S.t].u}
+function exportText(r,I,st){var t=T[S.t],L=[title(),"קטגוריה: מאפים ולחם","מנות: "+S.n,"",uN(S.n)+" · הידרציה "+S.h+"%","","מצרכים"];
+ if(I.tz.length){L.push("רביכה (מכינים מראש)");I.tz.forEach(function(x){L.push(x)});if(!I.pre.length)L.push("לבצק העיקרי")}
+ if(I.pre.length){L.push(S.lev=="levain"?"לביין (מכינים מראש)":PF[S.pf].n+" (מכינים מראש)");I.pre.forEach(function(x){L.push(x)});L.push("לבצק העיקרי")}
+ I.main.forEach(function(x){L.push(x)});if(I.add.length){L.push("תוספות");I.add.forEach(function(x){L.push(x)})}if(I.top.length){L.push("ציפוי והברשה");I.top.forEach(function(x){L.push(x)})}
+ L.push("","הוראות");st.forEach(function(x){L.push(x)});return L.join("\n")}
+var DL=null;
+function msg(t){var e=document.getElementById("msg");if(e)e.textContent=t}
+function share(){var name=title()+".txt";if(DL){DL.save({filename:name.replace(/[\/\\:*?"<>|]/g,""),data:window.__txt}).then(function(){msg("הקובץ נשמר")}).catch(function(){copyT()});return}try{var f=new File([window.__txt],name,{type:"text/plain"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:title()}).catch(function(){});return}var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();msg("הקובץ נשמר");return}catch(e){}copyT()}
+function copyT(){try{navigator.clipboard.writeText(window.__txt).then(function(){msg("הועתק. הדביקו בייבוא של אפליקציית המתכונים.")}).catch(function(){msg("ההעתקה נכשלה")})}catch(e){msg("ההעתקה נכשלה")}}
+try{var sv=JSON.parse(localStorage.getItem("bkg_state")||"null");if(sv&&sv.t&&T[sv.t]){S=Object.assign(JSON.parse(S0),sv);S.view="";S.favMsg=0;fixPre()}else{S.h=recH();S.m=recM()[0]}}catch(e){S.h=recH();S.m=recM()[0]}
+norm();draw();
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+</script>
+</body>
+</html>
