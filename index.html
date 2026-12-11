@@ -778,7 +778,7 @@ function out(){norm();var sw=document.getElementById("sumw");if(sw)sw.innerHTML=
  if(fkeys().length>1)fOrd().forEach(function(k){rows.push([F[k].n,S.fl[k]+'%'])});if(r.ad.length)rows.push(['תוספות',gp(r.ad.reduce(function(a,x){return a+x[1]},0)/FLd*100)+'%']);
  h+='<div class="sec"><h2>אחוזי אופה</h2><table>'+rows.map(function(x){return'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join('')+'</table>'+(S.lev=="starter"||S.lev=="levain"?'<div class="mut sm" style="margin-top:6px">מחמצת ולביין מחושבים כ-100% הידרציה, והקמח והמים שבהם נכללים בסך הכול.</div>':'')+(r.soakW>0?'<div class="mut sm" style="margin-top:6px">מי השרייה של התוספות לא נכללים בהידרציה.</div>':'')+'</div>';
  window.__st=st;window.__dk=dHash(exportText(r,I,st));h+='<div class="sec"><h2>הוראות הכנה</h2><div class="mut sm" style="margin-bottom:4px">לחיצה על שלב מסמנת אותו כבוצע.</div><div id="stl">'+stList()+'</div></div>';
- h+='<div class="row" style="margin:12px 0"><button class="btn" onclick="share()">שמירה לקובץ (לייבוא באפליקציית המתכונים)</button><button class="btn s" onclick="copyT()">העתקה</button></div><div class="mut sm" id="msg"></div>';
+ h+='<div class="row" style="margin:12px 0"><button class="btn" onclick="share()">שמירה לקובץ</button></div><div class="mut sm" id="msg"></div>';
  document.getElementById("out").innerHTML=bidi(h);window.__txt=exportText(r,I,st)}
 var US={loaf:["כיכר",0],pumpernickel:["כיכר",0],kaiser:["לחמנייה",0],pan:["כיכר",0],rolls:["לחמנייה",0],challah:["חלה",0],brioche:["בריוש",1],baguette:["באגט",1],fougasse:["פוגאס",1],ciabatta:["ג׳בטה",0],focaccia:["תבנית",0],bagel:["בייגל",1],jbagel:["בייגלה",1],pretzel:["בייגלה",1],faranah:["פראנה",0],grissini:["מקל גריסיני",1],pizza:["כדור בצק",1],pita:["פיתה",0],laffa:["לאפה",0],naan:["נאן",1]};
 function uN(n){if(pzTin())return n==1?"תבנית אחת":n+" תבניות";var u=US[S.t];return n==1&&u?u[0]+" "+(u[1]?"אחד":"אחת"):n+" "+T[S.t].u}
@@ -789,7 +789,9 @@ function exportText(r,I,st){var t=T[S.t],L=[title(),"קטגוריה: מאפים 
  L.push("","הוראות");st.forEach(function(x){var o=x.split("\n•");L.push(o.shift());if(o.length){L.push("  אפשרויות נוספות:");o.forEach(function(y){L.push("  • "+y)})}});return L.join("\n")}
 var DL=null;try{claude.use("downloads").then(function(x){DL=x}).catch(function(){})}catch(e){}
 function msg(t){var e=document.getElementById("msg");if(e)e.textContent=t}
-function share(){var name=title()+".txt";if(DL){DL.save({filename:name.replace(/[\/\\:*?"<>|]/g,""),data:window.__txt}).then(function(){msg("הקובץ נשמר")}).catch(function(){copyT()});return}copyT()}
+function share(){var name=(title()+".txt").replace(/[\/\\:*?"<>|]/g,"");if(DL){DL.save({filename:name,data:window.__txt}).then(function(){msg("הקובץ נשמר")}).catch(function(){dlFile(name)});return}dlFile(name)}
+function dlFile(name){var blob=new Blob([window.__txt],{type:"text/plain;charset=utf-8"});try{var f=new File([blob],name,{type:"text/plain"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:title()}).then(function(){msg("")}).catch(function(e){if(e&&e.name=="AbortError")return;saveBlob(blob,name)});return}}catch(e){}saveBlob(blob,name)}
+function saveBlob(blob,name){try{var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1000);msg("הקובץ ירד")}catch(e){copyT()}}
 function copyT(){try{navigator.clipboard.writeText(window.__txt).then(function(){msg("הועתק. הדביקו בייבוא של אפליקציית המתכונים.")}).catch(function(){msg("ההעתקה נכשלה")})}catch(e){msg("ההעתקה נכשלה")}}
 try{var sv=JSON.parse(localStorage.getItem("bkg_state")||"null");if(sv&&sv.t&&T[sv.t]){S=Object.assign(JSON.parse(S0),sv);S.view="";S.favMsg=0;if((!S.pg||S.pg=="type")&&!(S.mode=="custom"||(S.mode=="pre"&&S.pre>=0))){S.tSel=false;S.mode=""}fixPre()}else{S.h=recH();S.m=recM()[0]}}catch(e){S.h=recH();S.m=recM()[0]}
 norm();draw();
