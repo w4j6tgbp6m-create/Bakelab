@@ -155,7 +155,7 @@ var L={yeast:{n:"שמרים",d:"טעם נקי של חיטה ופירור רך, �
  starter:{n:"מחמצת",d:"טעם חמצמץ ועמוק, קרום עבה ומקורמל, והלחם נשאר טרי יותר. ברוב הלחמים בונים ממנה לביין כמה שעות לפני הלישה."},
  pf:{n:"בצק מקדים",d:"חלק מהקמח מתפיח מראש עם מעט שמרים, לטעם עמוק, מרקם טוב ושימור ארוך."}};
 var PF={poolish:{n:"פוליש",share:30,hyd:100,y:.1,hrs:"8–14 שעות",d:"נוזלי (100% הידרציה). טעם עדין ופירור פתוח."},
- biga:{n:"ביגה",share:40,hyd:55,y:.2,hrs:"12–16 שעות",d:"קשה (כ-55% הידרציה), איטלקית. טעם עמוק וקרום פריך."},
+ biga:{n:"ביגה",share:40,hyd:55,y:.4,hrs:"12–16 שעות",d:"קשה (כ-55% הידרציה), איטלקית. טעם עמוק וקרום פריך."},
  old:{n:"בצק ישן",share:20,hyd:0,y:.3,hrs:"12–16 שעות במקרר",d:"בצק קטן עם מלח ושמרים שמתפיח במקרר. אפשר להשתמש בשאריות מאפייה קודמת."}};
 var BM={stone:{n:"משטח אפייה (אבן או ברזל)",d:"אבן או לוח ברזל שמחוממים שעה: חום תחתון חזק, קפיצה גבוהה וקרום פריך."},
  pot:{n:"סיר (דאץ׳ אובן)",d:"סיר סגור שמחזיק את האדים של הבצק: קרום עבה ומבריק בלי צורך בקיטור."},
@@ -573,6 +573,7 @@ function calcF(FLx){var k0=dom(),t=TT(),W=S.n*S.uw*LOSS,hy=S.h,yb=0,ak=adKeys(),
  r.mw=Math.max(0,WA-preW-liqW-tzL*mk);r.my=Math.max(0,YE-preY);r.seed=seed;r.pfSalt=pfSalt;
  var real=0;r.flours.forEach(function(x){real+=x[1]});pfIng.forEach(function(x){real+=x[1]});real+=r.mw/mk+(S.lev=="starter"?seed:0)+(SA-pfSalt)+r.my+SU+FA+EG+tzF+tzL;r.ad.forEach(function(x){real+=x[1]+x[2]});
  r.real=real;r.W=real;return r}
+function tspH(v){if(S.yt=="fresh")return"";var t=v/3,F=[[.125,"1/8"],[.25,"1/4"],[1/3,"1/3"],[.5,"1/2"],[.75,"3/4"],[1,"1"]],b=F[0];F.forEach(function(f){if(Math.abs(f[0]-t)<Math.abs(b[0]-t))b=f});return" (כ-"+b[1]+" כפית)"}
 function ing(r){var o={pre:[],main:[],add:[],top:[],tz:[]};
  r.pf.forEach(function(x){o.pre.push(/שמרים/.test(x[0])&&x[1]<.3?"קורט שמרים (כ-"+Math.max(.1,Math.round(x[1]*(S.yt=="fresh"?3:1)*10)/10)+" גרם)":(x[1]<10?g1(x[1]):g(x[1]))+" גרם "+x[0])});
  r.flours.forEach(function(x){o.main.push(g(x[1])+" גרם "+x[0])});
@@ -600,7 +601,7 @@ function ing(r){var o={pre:[],main:[],add:[],top:[],tz:[]};
  if(S.garlic&&S.t=="naan"){o.add.push(Math.max(2,Math.round(S.n*.7))+" שיני שום כתושות או קצוצות דק");o.add.push(Math.max(15,Math.round(S.n*6/5)*5)+" גרם חמאה מומסת (או גהי) למריחה");o.add.push("כוסברה או פטרוזיליה קצוצה (לא חובה)")}
  r.ad.forEach(function(x){var a=AD[x[0]];o.add.push(g(x[1])+" גרם "+a.n+(a.toast?" (קלויים)":"")+(x[2]>0?" + "+g(x[2])+" גרם מים רותחים להשרייה":""))});
  if(S.yt=="fresh"&&(S.lev=="yeast"||S.lev=="pf")){var fx=function(x){var m=x.match(/^([\d.]+) גרם שמרים יבשים/);if(!m)return x;var v=+m[1]*3;return(v<10?Math.round(v*10)/10:Math.round(v))+" גרם שמרים טריים"};o.pre=o.pre.map(fx);o.main=o.main.map(fx)}
- return o}
+ ["pre","main"].forEach(function(k){o[k]=o[k].map(function(x){var m=x.match(/^([\d.]+) גרם שמרים/);return m&&+m[1]<3&&!/כפית/.test(x)?(/ \(קורט\)/.test(x)?x.replace(" (קורט)",tspH(+m[1])):x+tspH(+m[1])):x})});return o}
 function pzTop(){var s=pzS(),n=S.n,o=[],r10=function(v){return Math.round(v/10)*10};if(S.t!="pizza")return o;
  if(pzTin()){var k=S.n*PTR[trayK()].c/1200;
   if(s=="detroit"){k=S.n*PTR[trayK()].c/875;o.push(r10(300*k)+" גרם צ׳דר לבן או מוצרלה יבשה, בקוביות קטנות");o.push(r10(150*k)+" גרם רוטב עגבניות")}
@@ -683,7 +684,7 @@ function steps(r){var t=TT(),hand=S.m=="hand",st=[],lev=S.lev,uw=S.uw,n=S.n,hasP
  if(lev=="levain"){var r5=function(x){return Math.max(5,Math.round(x/5)*5)},lvT=r.pf[0][1]/2+r.pf[1][1],ns=r5(lvT/5.5),nf=r5(lvT-ns/2),tot=r.pf[0][1]+r.pf[1][1]+r.pf[2][1],half=r5(tot/2),add=r5((tot-half)/2),ryeLv=/שיפון/.test(r.pf[1][0]),bk=(function(){var m=null;fkeys().forEach(function(k){if(k!="rye"&&k!="ryec"&&(m==null||S.fl[k]>S.fl[m]))m=k});return m})();st.push("לביין ("+kts("4–6 שעות")+" לפני): מערבבים "+gg(r.pf[0][1])+" גרם מחמצת בוגרת, "+g(r.pf[1][1])+" גרם "+r.pf[1][0]+" ו-"+g(r.pf[2][1])+" גרם מים. משאירים בטמפרטורת החדר עד שהנפח מוכפל והפנים מבעבע."+"\n•בערב ("+kts("10–12 שעות")+"): "+(ns==r.pf[0][1]&&nf==r.pf[1][1]?"אותן כמויות, במקום קריר (כ-20°C).":ns+" גרם מחמצת, "+nf+" גרם "+r.pf[1][0]+" ו-"+nf+" גרם מים.")+"\n•בלי לביין: "+tot+" גרם מחמצת אם בשיא (מאכילים "+kts("4–6 שעות")+" לפני). אפשר גם "+half+" גרם, ואז מוסיפים לבצק "+add+" גרם "+fn(F[bk||dom()])+" ו-"+add+" גרם מים, וההתפחה ארוכה בכ-2 שעות."+(ryeLv&&bk?"\n•מחמצת אם מקמח לבן: בבצק העיקרי מחליפים "+r5(r.pf[1][1])+" גרם "+fn(F[bk])+" ב-"+r5(r.pf[1][1])+" גרם קמח שיפון.":""))}
  if(lev=="pf"){var p=PF[S.pf];
   var hp=honOn()&&r.SU>.5;if(S.pf=="poolish")st.push("פוליש ("+kts(p.hrs)+" לפני): "+(hp?"ממיסים את הדבש במים של הפוליש, מוסיפים את הקמח והשמרים ומערבבים עד לעיסה חלקה.":"מערבבים את הקמח, המים והשמרים של הפוליש עד לעיסה חלקה.")+" מכסים ומשאירים בטמפרטורת החדר עד שהוא תפוח, מבעבע ומתחיל לשקוע באמצע.");
-  else if(S.pf=="biga")st.push("ביגה ("+kts(p.hrs)+" לפני): "+(hp?"ממיסים את הדבש במים של הביגה, מוסיפים את הקמח והשמרים ומערבבים":"מערבבים את הקמח, המים והשמרים של הביגה")+" עד לבצק קשה ופירורי (כ-55% הידרציה). מכסים ומשאירים בטמפרטורת החדר עד שהנפח מוכפל.");
+  else if(S.pf=="biga")st.push("ביגה ("+kts(p.hrs)+" לפני): "+(hp?"ממיסים את הדבש במים של הביגה, מוסיפים את הקמח והשמרים ומערבבים":"מערבבים את הקמח, המים והשמרים של הביגה")+" עד לבצק קשה ופירורי (כ-55% הידרציה). מכסים ומשאירים בטמפרטורת החדר עד שהנפח מוכפל. בחורף, או בחדר מתחת ל-20°C, זה ייקח 16–20 שעות.");
   else st.push("בצק ישן ("+p.hrs+"): מערבבים את הקמח, המים, המלח והשמרים של הבצק הישן ולשים קצרות עד בצק אחיד. משאירים שעה בטמפרטורת החדר ומכניסים למקרר. אפשר להשתמש גם בבצק שנשאר מאפייה קודמת.")}
  if(ak.length){var tos=ak.filter(function(k){return AD[k].toast}).map(function(k){return AD[k].n+" ("+(k=="sesame"?"2–3":"4–5")+" דקות)"}),sk=ak.filter(function(k){return AD[k].soak>0}).map(function(k){var n=AD[k].n;return n=="שיבולת שועל"?"שיבולת השועל":"ה"+n}),dr=ak.filter(function(k){return AD[k].drain}).map(function(k){return"ה"+AD[k].n}),jn=function(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" ו"+a[a.length-1]};
   var pr=(tos.length?"קולים במחבת יבשה על אש בינונית, ומערבבים כל הזמן עד שמזהיב ומריח: "+tos.join(", ")+". מצננים לפני השימוש. ":"")+(S.ad.walnut?"קולים את האגוזים בתנור ב-170°C במשך 8–10 דקות, מצננים ושוברים גס. ":"")+(dr.length?"משרים את "+jn(dr)+" במים חמימים כ-15 דקות, מסננים היטב ומייבשים במגבת. ":"")+(S.ad.olive?"חוצים את הזיתים לשניים ומייבשים היטב במגבת. ":"")+(S.ad.rosemary?"קוצצים דק את הרוזמרין. ":"")+(sk.length?"משרים את "+jn(sk)+" במים רותחים (לפי הכמויות במצרכים), מכסים ומשאירים לפחות 30 דקות (או לילה במקרר). ":"");
