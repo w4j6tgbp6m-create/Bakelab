@@ -184,7 +184,7 @@ function dom(){var b=null,m=-1;fkeys().forEach(function(k){if(S.fl[k]>m){m=S.fl[
 function ws(l){var a=0;l.forEach(function(k){a+=sh(k)});return a}
 function wadj(){var a=0;fkeys().forEach(function(k){a+=sh(k)*F[k].adj});return a}
 function wadd(){var a=0;fkeys().forEach(function(k){a+=sh(k)*F[k].add});return a}
-var SPELT=["spelt","spelt70","spelt80","wspelt"],GL={strong:1,manitoba:1.1,wmanitoba:.8,f00:.85,ap:.7,wheat80:.75,ww:.6,spelt:.55,spelt70:.55,spelt80:.5,wspelt:.4,rye:.1,ryec:.05,semo:.6,semof:.65,rice:0,soy:0,t65:.8,t80:.7};
+var SPELT=["spelt","spelt70","spelt80","wspelt"],GL={strong:1,manitoba:1.1,wmanitoba:.8,f00:1.05,ap:.7,wheat80:.75,ww:.6,spelt:.55,spelt70:.55,spelt80:.5,wspelt:.4,rye:.1,ryec:.05,semo:.6,semof:.65,rice:0,soy:0,t65:.8,t80:.7};
 function gluten(){var a=0;fkeys().forEach(function(k){a+=sh(k)*GL[k]});return a}
 function normFl(){var ks=fkeys(),sum=0;if(!ks.length){S.fl={strong:100};return}ks.forEach(function(k){sum+=S.fl[k]});if(sum<=0){S.fl={strong:100};return}var o=0,mx=null;ks.forEach(function(k){S.fl[k]=Math.round(S.fl[k]*100/sum);o+=S.fl[k];if(mx==null||S.fl[k]>S.fl[mx])mx=k});S.fl[mx]+=100-o}
 function syncH(){if(!S.hman)S.h=recH()}
@@ -577,7 +577,7 @@ function wT(m){var t=TT(),k=S.kt=="cool"?"warm":S.kt=="warm"?"cold":S.m=="hand"?
  var W={warm:["פושרים","פושר",30],cold:["קרים","קר",15],cool:["קרירים","קריר",20],room:["בטמפרטורת החדר","בטמפרטורת החדר",24]}[k];return" "+(m?W[1]:W[0])+" (כ-"+W[2]+"°C)"}
 function tspH(v){if(S.yt=="fresh")return"";var t=v/3,F=[[.125,"1/8"],[.25,"1/4"],[1/3,"1/3"],[.5,"1/2"],[.75,"3/4"],[1,"1"]],b=F[0];F.forEach(function(f){if(Math.abs(f[0]-t)<Math.abs(b[0]-t))b=f});return" (כ-"+b[1]+" כפית)"}
 function ing(r){var o={pre:[],main:[],add:[],top:[],tz:[]};
- r.pf.forEach(function(x){if(x[0]=="מים"){o.pre.push(g(x[1])+" גרם מים "+(S.kt=="cool"?"פושרים (כ-28°C)":"בטמפרטורת החדר"));return}o.pre.push(/שמרים/.test(x[0])&&x[1]<.3?"קורט שמרים (כ-"+Math.max(.1,Math.round(x[1]*(S.yt=="fresh"?3:1)*10)/10)+" גרם)":(x[1]<10?g1(x[1]):g(x[1]))+" גרם "+x[0])});
+ r.pf.forEach(function(x){if(x[0]=="מים"){o.pre.push(g(x[1])+" גרם מים "+(S.kt=="cool"?"פושרים (כ-28°C)":S.kt=="warm"?"קרירים (כ-20°C)":"בטמפרטורת החדר (כ-24°C)"));return}o.pre.push(/שמרים/.test(x[0])&&x[1]<.3?"קורט שמרים (כ-"+Math.max(.1,Math.round(x[1]*(S.yt=="fresh"?3:1)*10)/10)+" גרם)":(x[1]<10?g1(x[1]):g(x[1]))+" גרם "+x[0])});
  r.flours.forEach(function(x){o.main.push(g(x[1])+" גרם "+x[0])});
  o.main.push(g(Math.max(0,r.mw)/(r.milk?.87:1))+" גרם "+(r.milk?"חלב"+wT(1):S.t=="brioche"?"חלב"+wT(1)+" או מים":"מים"+wT(0)));if(r.tz)o.tz=[g(r.tz[0])+" גרם "+fn(F[dom()]),g(r.tz[1])+" גרם "+(r.milk?"חלב":"מים")];
  if(S.lev=="starter")o.main.push(g(r.seed)+" גרם מחמצת בוגרת");
