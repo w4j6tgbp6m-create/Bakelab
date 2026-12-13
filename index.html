@@ -789,6 +789,7 @@ function out(){norm();var sw=document.getElementById("sumw");if(sw)sw.innerHTML=
  if(I.pre.length)h+='<div class="grp">'+(S.lev=="levain"?"לביין":PF[S.pf].n)+' · מכינים מראש</div>'+I.pre.map(irow).join('');
  h+='<div class="grp">'+(I.pre.length||I.tz.length?'לבצק העיקרי':'מרכיבים')+'</div>'+I.main.map(irow).join('');
  if(I.add.length)h+='<div class="grp">תוספות</div>'+I.add.map(irow).join('');if(I.top.length)h+='<div class="grp">'+(S.t=="pizza"?"רוטב ותוספות":"ציפוי והברשה")+'</div>'+I.top.map(irow).join('');
+ if(S.t=="pizza"&&S.h>=72)h+='<div class="ex">רצוי שהקמח יכיל לפחות 13% חלבון (לפי הערך התזונתי בשקית). קמחי 00 איטלקיים חזקים מתאימים מאוד.</div>';
  h+='</div>';
  var FLd=r.FL,pc=function(v){return gp(v/FLd*100)+'%'},rows=[['קמח (סה״כ)','100%'],[t.egg>=10?'הידרציה כוללת (עם ביצים)':r.milk?'נוזלים (הידרציה, לפי המים שבחלב)':'מים (הידרציה)',S.h+'%'],['מלח',gp(t.salt)+'%']];
  if(t.egg>=10)rows.splice(2,0,['מים/חלב שמוספים',gp(Math.max(0,r.mw)/FLd*100)+'%']);
